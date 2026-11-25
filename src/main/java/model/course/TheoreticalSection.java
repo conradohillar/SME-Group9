@@ -5,7 +5,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import utils.datatype.LearningMaterial;
 import model.feature.FeatureType;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -24,6 +23,6 @@ public class TheoreticalSection extends Section {
 
     @Override
     public List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive) {
-        return new ArrayList<>(List.of(new String[]{"TheoreticalSection: { title: " + getTitle() + " }"}));
+        return List.of("TheoreticalSection: " + getTitle());
     }
 }

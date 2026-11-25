@@ -45,16 +45,14 @@ public class PracticalSection extends Section {
         if (!isFeatureActive.test(getFeatureType())) {
             return List.of();
         }
-        List<String> log = new ArrayList<>(List.of(new String[]{name + ": { title: " + getTitle() + ", exercises: ["}));
+        List<String> log = new ArrayList<>(List.of((name + ": " + getTitle()), "  exercises:"));
 
         Map<ExerciseType, Integer> exerciseCounts = getExerciseCounts(isFeatureActive);
 
         for (ExerciseType exerciseType : exerciseCounts.keySet()) {
-            log.add("\t\t" + exerciseType.toString() + ": " + exerciseCounts.get(exerciseType));
+            log.add("    " + exerciseType.toString() + ": " + exerciseCounts.get(exerciseType));
         }
 
-        log.add("\t]");
-        log.add("}");
         return log;
     }
 

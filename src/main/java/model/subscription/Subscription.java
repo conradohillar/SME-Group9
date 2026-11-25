@@ -3,8 +3,8 @@ package model.subscription;
 import model.feature.Feature;
 import model.feature.FeatureType;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 public class Subscription extends Feature {
     private SubscriptionTier tier;
@@ -39,8 +39,11 @@ public class Subscription extends Feature {
     }
 
     @Override
-    public List<String> getCurrentStateLog() {
-        return  new ArrayList<>(List.of(new String[]{"Subscription: { tier: " + getTier() + " }"}));
+    public List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive) {
+        if (!isFeatureActive.test(getFeatureType())) {
+            return List.of();
+        }
+        return List.of("Subscription: " + getTier());
     }
 
 }

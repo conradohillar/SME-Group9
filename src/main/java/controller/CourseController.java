@@ -193,7 +193,7 @@ public class CourseController {
         return latestAttempt != null && latestAttempt.isPassed();
     }
 
-    public void passUnitForStudent(Student student, Unit unit, Course course, Difficulty difficulty) {
+    public void passUnitForStudent(Student student, Course course, Difficulty difficulty, Unit unit) {
         Enrollment enrollment = Database.getInstance().getEnrollment(student, course);
         if (!enrollment.isAt(difficulty)) {
             throw new IllegalArgumentException("The student is not enrolled in this difficulty.");

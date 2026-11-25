@@ -59,15 +59,15 @@ public class Course extends Feature {
                 .orElse(List.of());
     }
 
+    @Override
     public List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive) {
-        List<String> log = new ArrayList<>(List.of(new String[]{"Course: { topic: " + topic + ", title: " + title + " }", "\tdifficultyLevels: ["}));
+        List<String> log = new ArrayList<>(List.of("Course:", "  topic: " + topic, "  title: " + title, "  difficultyLevels:"));
         for (DifficultyLevel dl : difficultyLevels) {
             List<String> dlLog = dl.getCurrentStateLog(isFeatureActive);
             for (String s : dlLog) {
-                log.add("\t"+s);
+                log.add("    " + s);
             }
         }
-        log.add("\t]");
         return log;
     }
 }

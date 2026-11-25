@@ -29,15 +29,15 @@ public class DifficultyLevel extends Feature {
         return units;
     }
 
+    @Override
     public List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive) {
-        List<String> log = new ArrayList<>(List.of(new String[]{"DifficultyLevel: { difficulty: " + difficulty + " }", "\tunits: ["}));
+        List<String> log = new ArrayList<>(List.of(("DifficultyLevel: " + difficulty), "  units:"));
         for (Unit unit : units) {
             List<String> unitLog = unit.getCurrentStateLog(isFeatureActive);
             for (String s : unitLog) {
-                log.add("\t"+s);
+                log.add("    " + s);
             }
         }
-        log.add("\t]");
         return log;
     }
 }

@@ -15,7 +15,7 @@ public enum ErrorCodes {
         this.code = code;
     }
 
-    public int getCode() {
+    public int getErrorCode() {
         return code;
     }
 }

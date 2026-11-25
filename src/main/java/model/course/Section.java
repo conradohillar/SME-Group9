@@ -39,6 +39,4 @@ public abstract class Section extends Feature {
     public String getDescription() {
         return description;
     }
-
-    public abstract List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive);
 }

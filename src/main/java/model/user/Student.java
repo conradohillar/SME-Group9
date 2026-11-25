@@ -2,12 +2,14 @@ package model.user;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import model.feature.FeatureType;
 import model.subscription.Subscription;
 import model.subscription.SubscriptionTier;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 public class Student extends User {
     private int streak = 0;
@@ -168,12 +170,11 @@ public class Student extends User {
     }
 
     @Override
-    public List<String> getCurrentStateLog() {
-        List<String> log =  new ArrayList<>(List.of(new String[]{"Student: { username: " + getUsername() + ", name: " + getName() + ", streak: " + streak + ", coins: " + coins + ", subscription: "}));
-        for (String s : subscription.getCurrentStateLog()) {
-            log.add("\t"+s);
+    public List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive) {
+        List<String> log = new ArrayList<>(List.of("Student:", "  username: " + getUsername(), "  name: " + getName()));
+        for (String s : subscription.getCurrentStateLog(isFeatureActive)) {
+            log.add("  " + s);
         }
-        log.add("\t}");
         return log;
     }
 }

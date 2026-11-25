@@ -67,7 +67,7 @@ public class AppController implements ControllerInterface {
         refreshUIView();
         CLIController.getInstance().printFeaturesStateAsLog(getFeaturesStateAsLog());
 
-        return result.getCode();
+        return result.getErrorCode();
     }
 
     private ErrorCodes changeFeatureState(String featureName, Consumer<FeatureType> stateChange) {
@@ -133,10 +133,13 @@ public class AppController implements ControllerInterface {
         for (Course course : database.getCourses()) {
             logs.addAll(course.getCurrentStateLog(featureController::isActive));
         }
+        logs.add("\n");
         for (Student student : database.getStudents()) {
-            logs.addAll(student.getCurrentStateLog());
+            logs.addAll(student.getCurrentStateLog(featureController::isActive));
         }
+        logs.add("\n");
         logs.addAll(FeatureController.getInstance().getCurrentStateLog());
+        logs.add("\n");
         logs.add("uiEnabled: " + isUIEnabled());
         return logs.toArray(String[]::new);
     }

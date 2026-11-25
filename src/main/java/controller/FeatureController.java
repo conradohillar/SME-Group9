@@ -55,7 +55,7 @@ public class FeatureController implements LoggableState {
 
     private void validateMandatory(FeatureType featureType) {
         if (!featureType.canBeDeactivated()) {
-            throw new FeatureActivationException(ErrorCodes.MANDATORY_FEATURE, "Feature " + featureType.name() + " is mandatory, it cannot be deactivated");
+            throw new FeatureActivationException(ErrorCodes.MANDATORY_FEATURE, "Feature " + featureType.name() + " is mandatory, it cannot be deactivated.");
         }
     }
 
@@ -87,13 +87,12 @@ public class FeatureController implements LoggableState {
     @Override
     public List<String> getCurrentStateLog() {
         List<String> logs = new ArrayList<>();
-        logs.add("featureActivations: [");
+        logs.add("featureActivations:");
         for (FeatureType featureType : activationsMap.keySet()) {
             String dependencies = String.join(", ", featureType.getDependencies().stream().map(Enum::name).toList());
-            logs.add("\t" + featureType.name() + " is " + (activationsMap.get(featureType) ? "activated" : "deactivated")
+            logs.add("  " + featureType.name() + " is " + (activationsMap.get(featureType) ? "activated" : "deactivated")
                     + ", canBeDeactivated: " + featureType.canBeDeactivated() + (dependencies.isBlank() ? " " : (", dependsOn: " + dependencies)));
         }
-        logs.add("]");
         return logs;
     }
 

@@ -5,7 +5,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import model.feature.Feature;
 import model.feature.FeatureType;
 
-public class User extends Feature {
+import java.util.List;
+import java.util.function.Predicate;
+
+public abstract class User extends Feature {
     private final String name;
     private final String username;
     private final String password;

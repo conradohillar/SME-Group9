@@ -9,7 +9,7 @@ public enum ExerciseType {
 
     private final String name;
 
-     ExerciseType(String featureName) {
+    ExerciseType(String featureName) {
         this.name = featureName;
     }
 

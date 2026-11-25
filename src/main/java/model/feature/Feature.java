@@ -2,6 +2,9 @@ package model.feature;
 
 import model.LoggableState;
 
+import java.util.List;
+import java.util.function.Predicate;
+
 /*
     Every feature has to implement this class to work properly with the controller.
     Only features that make sense to be deactivated can be deactivated (e.g. Course can't be deactivated).
@@ -18,4 +21,9 @@ public abstract class Feature implements LoggableState {
     public FeatureType getFeatureType() {
         return featureType;
     }
+
+    public List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive) {
+        return List.of();
+    }
+
 }

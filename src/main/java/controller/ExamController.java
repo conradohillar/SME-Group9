@@ -36,7 +36,7 @@ public class ExamController {
         boolean passed = exam.isPassed(score, Duration.between(attempt.getStartedAt(), Instant.now()));
         attempt.finish(passed, score);
         if (passed) {
-            CourseController.getInstance().passUnitForStudent(attempt.getStudent(), attempt.getUnit(), attempt.getCourse(), attempt.getDifficulty());
+            CourseController.getInstance().passUnitForStudent(attempt.getStudent(), attempt.getCourse(), attempt.getDifficulty(), attempt.getUnit());
         }
         Database.getInstance().saveExamAttempt(attempt);
     }

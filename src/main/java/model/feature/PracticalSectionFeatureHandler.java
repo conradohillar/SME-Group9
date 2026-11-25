@@ -9,7 +9,7 @@ public class PracticalSectionFeatureHandler implements FeatureHandler {
     @Override
     public void validateDeactivation(Predicate<FeatureType> isActive) {
         if (!isActive.test(FeatureType.THEORETICAL_SECTION)) {
-            throw new FeatureActivationException(ErrorCodes.CONSTRAINT_VIOLATION, "Cannot deactivate practical section when theoretical section is deactivated.");
-        }
-    }
-}
+            throw new FeatureActivationException(ErrorCodes.CONSTRAINT_VIOLATION,
+                    "Cannot deactivate " + FeatureType.PRACTICAL_SECTION + " when " + FeatureType.THEORETICAL_SECTION + " is deactivated."
+            );
+        }}}

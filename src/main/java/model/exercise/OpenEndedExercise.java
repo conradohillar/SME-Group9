@@ -31,7 +31,8 @@ public class OpenEndedExercise extends Exercise {
     public boolean checkAnswer(ContentType userAnswer) {
         // formatting to ignore differences in case and spaces in between words etc
         return correctAnswer.getContent().trim().replaceAll("\\s+", " ")
-                .equalsIgnoreCase(((String) userAnswer.getContent()).trim().replaceAll("\\s+", " "));
+                .equalsIgnoreCase(((String) userAnswer.getContent()).trim()
+                        .replaceAll("\\s+", " "));
 
     }
 }

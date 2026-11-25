@@ -3,6 +3,7 @@ package controller;
 import model.feature.FeatureType;
 import model.subscription.SubscriptionTier;
 import model.user.Student;
+import model.user.StudentPreferences;
 
 public class UserController {
     private static final UserController instance = new UserController();
@@ -81,28 +82,33 @@ public class UserController {
 
     // preferences ------------------------------------------------
 
+    private StudentPreferences studentPreferences() {
+        return getCurrentStudent().getStudentPreferences();
+    }
+
+
     public boolean wantsHints() {
-        return getCurrentStudent().getStudentPreferences().wantsHints();
+        return studentPreferences().wantsHints();
     }
 
     public boolean wantsExplanations() {
-        return getCurrentStudent().getStudentPreferences().wantsExplanations();
+        return studentPreferences().wantsExplanations();
     }
 
     public boolean wantsAiChatbot() {
-        return getCurrentStudent().getStudentPreferences().wantsAiChatbot();
+        return studentPreferences().wantsAiChatbot();
     }
 
     public void setHintsEnabled(boolean enabled) {
-        getCurrentStudent().getStudentPreferences().setHints(enabled);
+        studentPreferences().setHints(enabled);
     }
 
     public void setExplanationsEnabled(boolean enabled) {
-        getCurrentStudent().getStudentPreferences().setExplanations(enabled);
+        studentPreferences().setExplanations(enabled);
     }
 
     public void setAiChatbotEnabled(boolean enabled) {
-        getCurrentStudent().getStudentPreferences().setAiChatbot(enabled);
+        studentPreferences().setAiChatbot(enabled);
     }
 
     private Student getCurrentStudent() {

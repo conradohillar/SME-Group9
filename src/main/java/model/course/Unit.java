@@ -11,8 +11,8 @@ import java.util.Objects;
 import java.util.function.Predicate;
 
 public class Unit extends Feature {
-    private final String title;
     private final List<Section> sections;
+    private final String title;
     private final Exam unitExam;
 
     @JsonCreator
@@ -35,8 +35,9 @@ public class Unit extends Feature {
         return unitExam;
     }
 
+    @Override
     public List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive) {
-        List<String> log = new ArrayList<>(List.of(new String[]{"Unit: { title: " + title + ", sections: ["}));
+        List<String> log = new ArrayList<>(List.of(("Unit: " + title), "  sections:"));
 
         for (Section section : sections) {
             if (!isFeatureActive.test(section.getFeatureType())) {
@@ -44,16 +45,14 @@ public class Unit extends Feature {
             }
             List<String> sectionLog = section.getCurrentStateLog(isFeatureActive);
             for (String s : sectionLog) {
-                log.add("\t"+s);
+                log.add("    " + s);
             }
         }
-        log.add("\t],");
         if (unitExam != null) {
             for (String s : unitExam.getCurrentStateLog(isFeatureActive)) {
-                log.add("\t"+s);
+                log.add("  " + s);
             }
         }
-        log.add("}");
         return log;
     }
 }
