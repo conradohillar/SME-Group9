@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import static utils.Formatter.apostrophe;
+
 public class MultipleChoiceExercise extends Exercise {
     private final List<Text> options;
     private final Text correctAnswer;
@@ -41,11 +43,6 @@ public class MultipleChoiceExercise extends Exercise {
     }
 
     @Override
-    public ExerciseType getType() {
-        return ExerciseType.MULTIPLE_CHOICE;
-    }
-
-    @Override
     public String getCorrectAnswer() {
         return correctAnswer.getContent();
     }
@@ -53,5 +50,14 @@ public class MultipleChoiceExercise extends Exercise {
     @Override
     public boolean checkAnswer(ContentType userAnswer) {
         return correctAnswer.getContent().equals(userAnswer.getContent());
+    }
+
+    public <R> R accept(ExerciseVisitor<R> visitor) {
+        return visitor.visit(this);
+    }
+
+    @Override
+    public String toString() {
+        return "Exercise: " + apostrophe("Multiple Choice");
     }
 }

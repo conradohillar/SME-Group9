@@ -8,6 +8,8 @@ import model.feature.FeatureType;
 
 import java.util.Objects;
 
+import static utils.Formatter.apostrophe;
+
 public class OpenEndedExercise extends Exercise {
     private final Text correctAnswer; // mocked for now (requires exact answer)
 
@@ -15,11 +17,6 @@ public class OpenEndedExercise extends Exercise {
     public OpenEndedExercise(@JsonProperty("prompt") String prompt, @JsonProperty("correctAnswer") String correctAnswer, @JsonProperty("hint") String hint, @JsonProperty("explanation") String explanation) {
         super(prompt, hint, explanation, FeatureType.EXERCISE_OPEN_ENDED);
         this.correctAnswer = new Text(Objects.requireNonNull(correctAnswer));
-    }
-
-    @Override
-    public ExerciseType getType() {
-        return ExerciseType.OPEN_ENDED;
     }
 
     @Override
@@ -34,5 +31,14 @@ public class OpenEndedExercise extends Exercise {
                 .equalsIgnoreCase(((String) userAnswer.getContent()).trim()
                         .replaceAll("\\s+", " "));
 
+    }
+
+    public <R> R accept(ExerciseVisitor<R> visitor) {
+        return visitor.visit(this);
+    }
+
+    @Override
+    public String toString() {
+        return "Exercise: " + apostrophe("Open Ended question");
     }
 }

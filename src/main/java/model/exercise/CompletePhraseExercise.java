@@ -9,6 +9,8 @@ import model.feature.FeatureType;
 import java.util.List;
 import java.util.Objects;
 
+import static utils.Formatter.apostrophe;
+
 public class CompletePhraseExercise extends Exercise {
     // we leave phrases as a string and not text since we consider "part" of the prompt
     private final List<String> phrases; // between the phrases we place the empty space for the user to complete
@@ -29,11 +31,6 @@ public class CompletePhraseExercise extends Exercise {
     }
 
     @Override
-    public ExerciseType getType() {
-        return ExerciseType.COMPLETE_PHRASE;
-    }
-
-    @Override
     public String getCorrectAnswer() {
         return correctAnswer.getContent();
     }
@@ -42,5 +39,14 @@ public class CompletePhraseExercise extends Exercise {
     public boolean checkAnswer(ContentType userAnswer) {
         // user answer will always be of type Text in this type of exercise, so it is safe to do the toString
         return correctAnswer.getContent().equalsIgnoreCase(userAnswer.getContent().toString());
+    }
+
+    public <R> R accept(ExerciseVisitor<R> visitor) {
+        return visitor.visit(this);
+    }
+
+    @Override
+    public String toString() {
+        return "Exercise: " + apostrophe("Complete the phrase");
     }
 }

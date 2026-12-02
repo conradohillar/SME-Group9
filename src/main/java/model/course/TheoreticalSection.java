@@ -8,6 +8,8 @@ import model.feature.FeatureType;
 import java.util.List;
 import java.util.function.Predicate;
 
+import static utils.Formatter.apostrophe;
+
 public class TheoreticalSection extends Section {
     private final List<LearningMaterial> materials;
 
@@ -22,7 +24,7 @@ public class TheoreticalSection extends Section {
     }
 
     @Override
-    public List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive) {
-        return List.of("TheoreticalSection: " + getTitle());
+    public String toString() {
+        return "TheoreticalSection: " + apostrophe(getTitle());
     }
 }

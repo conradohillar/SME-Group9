@@ -40,8 +40,6 @@ public abstract class Exercise extends Feature {
         return prompt;
     }
 
-    public abstract ExerciseType getType();
-
     public abstract boolean checkAnswer(ContentType userAnswer);
 
     public String getCorrectAnswer() {
@@ -55,4 +53,6 @@ public abstract class Exercise extends Feature {
     public String getExplanation() {
         return explanation;
     }
+
+    public abstract <R> R accept(ExerciseVisitor<R> visitor);
 }

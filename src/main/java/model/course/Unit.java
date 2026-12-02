@@ -10,6 +10,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Predicate;
 
+import static utils.Formatter.apostrophe;
+
 public class Unit extends Feature {
     private final List<Section> sections;
     private final String title;
@@ -36,23 +38,15 @@ public class Unit extends Feature {
     }
 
     @Override
-    public List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive) {
-        List<String> log = new ArrayList<>(List.of(("Unit: " + title), "  sections:"));
+    public String toString() {
+        return "Unit: " + apostrophe(title);
+    }
 
-        for (Section section : sections) {
-            if (!isFeatureActive.test(section.getFeatureType())) {
-                continue;
-            }
-            List<String> sectionLog = section.getCurrentStateLog(isFeatureActive);
-            for (String s : sectionLog) {
-                log.add("    " + s);
-            }
-        }
-        if (unitExam != null) {
-            for (String s : unitExam.getCurrentStateLog(isFeatureActive)) {
-                log.add("  " + s);
-            }
-        }
-        return log;
+    @Override
+    public List<Feature> getLoggableChildren() {
+        List<Feature> toReturn = new ArrayList<>(List.copyOf(sections));
+        toReturn.add(unitExam); // TODO: ver si logro hacer una copy de unit exam y no retornarlo directamente
+
+        return toReturn;
     }
 }

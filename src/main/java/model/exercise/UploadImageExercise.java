@@ -5,6 +5,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import utils.datatype.ContentType;
 import model.feature.FeatureType;
 
+import static utils.Formatter.apostrophe;
+
 public class UploadImageExercise extends Exercise {
 
     @JsonCreator
@@ -13,12 +15,16 @@ public class UploadImageExercise extends Exercise {
     }
 
     @Override
-    public ExerciseType getType() {
-        return ExerciseType.UPLOAD_IMAGE;
+    public boolean checkAnswer(ContentType userAnswer) {
+        return true; // hard coded, an AI would check it
+    }
+
+    public <R> R accept(ExerciseVisitor<R> visitor) {
+        return visitor.visit(this);
     }
 
     @Override
-    public boolean checkAnswer(ContentType userAnswer) {
-        return true; // hard coded, an AI would check it
+    public String toString() {
+        return "Exercise: " + apostrophe("Upload an Image");
     }
 }

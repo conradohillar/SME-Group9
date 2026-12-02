@@ -39,11 +39,8 @@ public class Subscription extends Feature {
     }
 
     @Override
-    public List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive) {
-        if (!isFeatureActive.test(getFeatureType())) {
-            return List.of();
-        }
-        return List.of("Subscription: " + getTier());
+    public String toString() {
+        return "Subscription: " + getTier();
     }
 
 }

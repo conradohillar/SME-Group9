@@ -12,6 +12,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
 
+import static utils.Formatter.apostrophe;
+
 public class Exam extends PracticalSection {
     private final double passingPercentage;
     @JsonIgnore
@@ -64,7 +66,7 @@ public class Exam extends PracticalSection {
     }
 
     @Override
-    public List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive) {
-        return getCurrentStateLogWithCustomName("unitExam", isFeatureActive);
+    public String toString() {
+        return "Exam: " + apostrophe(getTitle());
     }
 }

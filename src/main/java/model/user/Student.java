@@ -2,6 +2,7 @@ package model.user;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import model.feature.Feature;
 import model.feature.FeatureType;
 import model.subscription.Subscription;
 import model.subscription.SubscriptionTier;
@@ -170,11 +171,12 @@ public class Student extends User {
     }
 
     @Override
-    public List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive) {
-        List<String> log = new ArrayList<>(List.of("Student:", "  username: " + getUsername(), "  name: " + getName()));
-        for (String s : subscription.getCurrentStateLog(isFeatureActive)) {
-            log.add("  " + s);
-        }
-        return log;
+    public String toString() {
+        return "Student: " + getUsername() + ", name: " + getName();
+    }
+
+    @Override
+    public List<Feature> getLoggableChildren() {
+        return List.of(subscription);
     }
 }

@@ -6,6 +6,8 @@ import utils.datatype.Boolean;
 import utils.datatype.ContentType;
 import model.feature.FeatureType;
 
+import static utils.Formatter.apostrophe;
+
 public class TrueFalseExercise extends Exercise {
     private final Boolean correctAnswer;
 
@@ -16,11 +18,6 @@ public class TrueFalseExercise extends Exercise {
     }
 
     @Override
-    public ExerciseType getType() {
-        return ExerciseType.TRUE_FALSE;
-    }
-
-    @Override
     public String getCorrectAnswer() {
         return correctAnswer.getContent().toString();
     }
@@ -28,5 +25,14 @@ public class TrueFalseExercise extends Exercise {
     @Override
     public boolean checkAnswer(ContentType userAnswer) {
         return correctAnswer.getContent().equals(userAnswer.getContent());
+    }
+
+    public <R> R accept(ExerciseVisitor<R> visitor) {
+        return visitor.visit(this);
+    }
+
+    @Override
+    public String toString() {
+        return "Exercise: " + apostrophe("True or False");
     }
 }

@@ -3,14 +3,24 @@ package view.pages;
 import model.exercise.*;
 import view.pages.exerciseTypes.*;
 
-public class ExerciseViewFactory {
-    public ExerciseView create(Exercise exercise) {
-        return switch (exercise.getType()) {
-            case MULTIPLE_CHOICE -> new MultipleChoiceView(((MultipleChoiceExercise) exercise).getOptions());
-            case OPEN_ENDED -> new OpenEndedView();
-            case TRUE_FALSE -> new TrueFalseView();
-            case COMPLETE_PHRASE -> new CompletePhraseView(((CompletePhraseExercise) exercise).getPhrases());
-            case UPLOAD_IMAGE -> new UploadImageView();
-        };
+public class ExerciseViewFactory implements ExerciseVisitor<ExerciseView> {
+    public ExerciseView create(Exercise e) {
+        return e.accept(this);
+    }
+
+    public ExerciseView visit(MultipleChoiceExercise e) {
+        return new MultipleChoiceView(e.getOptions());
+    }
+    public ExerciseView visit(CompletePhraseExercise e) {
+        return new CompletePhraseView(e.getPhrases());
+    }
+    public ExerciseView visit(OpenEndedExercise e) {
+        return new OpenEndedView();
+    }
+    public ExerciseView visit(UploadImageExercise e) {
+        return new UploadImageView();
+    }
+    public ExerciseView visit(TrueFalseExercise e) {
+        return new TrueFalseView();
     }
 }

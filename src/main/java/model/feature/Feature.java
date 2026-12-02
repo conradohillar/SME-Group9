@@ -2,6 +2,7 @@ package model.feature;
 
 import model.LoggableState;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -22,8 +23,28 @@ public abstract class Feature implements LoggableState {
         return featureType;
     }
 
-    public List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive) {
+    // This method is a template method (the hooks toString() and
+    // getLoggableChildren() have to be implemented by each subclass)
+    public final List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive) {
+        List<String> log = new ArrayList<>();
+        if (!isFeatureActive.test(getFeatureType())) {
+            return log;
+        }
+        log.add(this.toString());
+        for (Feature c : getLoggableChildren()) {
+            List<String> childLog = c.getCurrentStateLog(isFeatureActive);
+            for (String line : childLog) {
+                log.add("\t" + line);
+            }
+        }
+        return log;
+    }
+
+    //
+    public List<Feature> getLoggableChildren() {
         return List.of();
     }
+
+
 
 }

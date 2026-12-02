@@ -10,6 +10,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Predicate;
 
+import static utils.Formatter.apostrophe;
+
 public class Course extends Feature {
     private final Topic topic;
     private final String title;
@@ -60,14 +62,12 @@ public class Course extends Feature {
     }
 
     @Override
-    public List<String> getCurrentStateLog(Predicate<FeatureType> isFeatureActive) {
-        List<String> log = new ArrayList<>(List.of("Course:", "  topic: " + topic, "  title: " + title, "  difficultyLevels:"));
-        for (DifficultyLevel dl : difficultyLevels) {
-            List<String> dlLog = dl.getCurrentStateLog(isFeatureActive);
-            for (String s : dlLog) {
-                log.add("    " + s);
-            }
-        }
-        return log;
+    public String toString() {
+        return "Course " + "(topic: " + apostrophe(topic.toString()) + ", title: " + apostrophe(title) + "): ";
+    }
+
+    @Override
+    public List<Feature> getLoggableChildren() {
+        return List.copyOf(difficultyLevels);
     }
 }
