@@ -4,6 +4,8 @@ package view.pages;
 import controller.CourseController;
 import model.course.Course;
 import model.course.DifficultyLevel;
+import utils.Subscriber;
+import view.ViewPanel;
 import view.components.CenteredActionButton;
 import view.components.PageHeading;
 import view.components.VerticalListPanel;
@@ -14,12 +16,12 @@ import java.awt.*;
 import java.util.Objects;
 import java.util.function.Consumer;
 
-public class CoursePanel extends JPanel {
+public class CoursePanel extends ViewPanel {
     private final CourseController courseController;
 
     public CoursePanel(Course course, Consumer<DifficultyLevel> onDifficultySelected) {
         courseController = CourseController.getInstance();
-
+        course.subscribe(this::onStateChange);
         Objects.requireNonNull(onDifficultySelected, "onDifficultySelected cannot be null");
 
         setLayout(new GridBagLayout());
@@ -50,5 +52,9 @@ public class CoursePanel extends JPanel {
         }
 
         return button;
+    }
+
+    public void onStateChange() {
+        refresh();
     }
 }
