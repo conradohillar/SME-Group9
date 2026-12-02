@@ -73,7 +73,7 @@ public class CLIController {
                 "logState"
         ),
         LOGHISTORY(
-                _ -> AppController.getInstance().getLogHistory().forEach(System.out::println),
+                _ -> CLIView.showLogHistory(AppController.getInstance().getLogHistory()),
                 "logHistory"
         ),
         ENABLEUI(

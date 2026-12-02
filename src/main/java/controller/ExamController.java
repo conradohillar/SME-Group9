@@ -1,12 +1,9 @@
 package controller;
 
 import database.Database;
-import model.course.ExamAttempt;
+import model.course.*;
+import utils.UnitContext;
 import utils.datatype.ContentType;
-import model.course.Course;
-import model.course.Difficulty;
-import model.course.Unit;
-import model.course.Exam;
 import model.exercise.Exercise;
 import model.user.Student;
 
@@ -24,10 +21,10 @@ public class ExamController {
         return instance;
     }
 
-    public ExamAttempt startExam(Course course, Difficulty difficulty, Unit unit, Exam exam) {
+    public ExamAttempt startExam(UnitContext unitContext, Exam exam) {
         Student student = getCurrentStudent();
 
-        return new ExamAttempt(student, course, difficulty, unit, exam);
+        return new ExamAttempt(student, unitContext, exam);
     }
 
     public void finishExam(ExamAttempt attempt, Map<Exercise, ContentType> exercises) {
@@ -36,7 +33,7 @@ public class ExamController {
         boolean passed = exam.isPassed(score, Duration.between(attempt.getStartedAt(), Instant.now()));
         attempt.finish(passed, score);
         if (passed) {
-            CourseController.getInstance().passUnitForStudent(attempt.getStudent(), attempt.getCourse(), attempt.getDifficulty(), attempt.getUnit());
+            CourseController.getInstance().passUnitForStudent(attempt.getStudent(), attempt.getCourse(), attempt.getDifficultyLevel(), attempt.getUnit());
         }
         Database.getInstance().saveExamAttempt(attempt);
     }

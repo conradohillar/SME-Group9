@@ -3,6 +3,7 @@ package view;
 import controller.CLIController;
 
 import java.io.PrintStream;
+import java.util.List;
 
 public class CLIView {
 
@@ -19,5 +20,16 @@ public class CLIView {
 
     public static void showError(String errorMessage) {
         output.println("Error: " + errorMessage);
+    }
+
+    public static void showLogHistory(List<String> logHistory) {
+        if (logHistory.isEmpty()) {
+            output.println("No log history available.");
+            return;
+        }
+        for (String log : logHistory) {
+            output.println(log);
+        }
+
     }
 }

@@ -1,6 +1,7 @@
 package model.course;
 
 import model.user.Student;
+import utils.UnitContext;
 
 import java.time.Instant;
 
@@ -8,7 +9,7 @@ public class ExamAttempt {
 
     private final Student student;
     private final Course course;
-    private final Difficulty difficulty;
+    private final DifficultyLevel difficultyLevel;
     private final Unit unit;
     private final Exam exam;
     private final Instant startedAt;
@@ -16,13 +17,16 @@ public class ExamAttempt {
     private double score;
     private boolean passed = false;
 
-    public ExamAttempt(Student student, Course course, Difficulty difficulty, Unit unit, Exam exam) {
-        if (student == null || course == null || difficulty == null || unit == null || exam == null) {
+    public ExamAttempt(Student student, UnitContext unitContext, Exam exam) {
+        Course course = unitContext.getCourse();
+        DifficultyLevel difficultyLevel = unitContext.getDifficultyLevel();
+        Unit unit = unitContext.getUnit();
+        if (student == null || course == null || difficultyLevel == null || unit == null || exam == null) {
             throw new IllegalArgumentException("Exam attempt data cannot be null.");
         }
         this.student = student;
         this.course = course;
-        this.difficulty = difficulty;
+        this.difficultyLevel = difficultyLevel;
         this.unit = unit;
         this.exam = exam;
         this.startedAt = Instant.now();
@@ -36,8 +40,8 @@ public class ExamAttempt {
         return course;
     }
 
-    public Difficulty getDifficulty() {
-        return difficulty;
+    public DifficultyLevel getDifficultyLevel() {
+        return difficultyLevel;
     }
 
     public Unit getUnit() {

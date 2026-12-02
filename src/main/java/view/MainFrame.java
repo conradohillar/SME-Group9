@@ -1,7 +1,7 @@
-
 package view;
 
 import controller.*;
+import utils.UnitContext;
 import utils.datatype.LearningMaterial;
 import model.course.*;
 import model.course.ExamAttempt;
@@ -89,7 +89,7 @@ public class MainFrame extends JFrame {
         appPanel.setChatbotContext(false);
 
         UserPanel userPanel = new UserPanel();
-        setBreadcrumbs(null, null, null, null);
+        resetBreadcrumbs();
         appPanel.addBreadcrumb("User Preferences", null);
         appPanel.showPanelWithoutProfileButton(userPanel);
     }
@@ -97,7 +97,7 @@ public class MainFrame extends JFrame {
     private void showCourse(Course course) {
         currentViewRefresh = () -> showCourse(course);
 
-        setBreadcrumbs(course, null, null, null);
+        setCourseBreadcrumbs(course);
 
         CoursePanel coursePanel = new CoursePanel(
                 course,
@@ -110,51 +110,46 @@ public class MainFrame extends JFrame {
     private void showDifficulty(Course course, DifficultyLevel level) {
         currentViewRefresh = () -> showDifficulty(course, level);
 
-        setBreadcrumbs(course, level, null, null);
+        setDifficultyBreadcrumbs(course, level);
 
         DifficultyLevelPanel difficultyPanel = new DifficultyLevelPanel(
                 course,
                 level,
-                unit -> showUnit(course, level, unit)
+                unit -> showUnit(new UnitContext(course, level, unit))
         );
 
         showContent(difficultyPanel);
     }
 
-    private void showUnit(Course course, DifficultyLevel level, Unit unit) {
-        currentViewRefresh = () -> showUnit(course, level, unit);
+    private void showUnit(UnitContext unitContext) {
+        currentViewRefresh = () -> showUnit(unitContext);
 
-        setBreadcrumbs(course, level, unit, null);
+        setUnitBreadcrumbs(unitContext);
 
         UnitPanel unitPanel = new UnitPanel(
-                unit,
-                courseController.getVisibleSections(unit),
-                courseController.getVisibleUnitExam(unit) != null,
-                section -> showSection(course, level, unit, section),
-                selectedUnit -> showExam(course, level, selectedUnit)
+                unitContext.getUnit(),
+                courseController.getVisibleSections(unitContext.getUnit()),
+                courseController.getVisibleUnitExam(unitContext.getUnit()) != null,
+                section -> showSection(unitContext, section),
+                selectedUnit -> showExam(new UnitContext(
+                        unitContext.getCourse(),
+                        unitContext.getDifficultyLevel(),
+                        selectedUnit
+                ))
         );
 
         showContent(unitPanel);
     }
 
-    private void showSection(
-            Course course,
-            DifficultyLevel level,
-            Unit unit,
-            Section section
-    ) {
-        currentViewRefresh = () -> showUnit(course, level, unit);
+    private void showSection(UnitContext unitContext, Section section) {
+        currentViewRefresh = () -> showUnit(unitContext);
 
-        setBreadcrumbs(course, level, unit, section);
+        setUnitBreadcrumbs(unitContext);
+        appPanel.addBreadcrumb(section.getTitle(), null);
 
-        if (section instanceof PracticalSection practicalSection
-                && courseController.shouldShowPracticalSection()) {
-
+        if (section instanceof PracticalSection practicalSection && courseController.shouldShowPracticalSection()) {
             showPracticalSection(practicalSection);
-
-        } else if (section instanceof TheoreticalSection theoreticalSection
-                && courseController.shouldShowTheoreticalSection()) {
-
+        } else if (section instanceof TheoreticalSection theoreticalSection && courseController.shouldShowTheoreticalSection()) {
             showTheoreticalSection(theoreticalSection);
         }
     }
@@ -186,10 +181,10 @@ public class MainFrame extends JFrame {
         showContent(sectionPanel);
     }
 
-    private void showExam(Course course, DifficultyLevel level, Unit unit) {
-        currentViewRefresh = () -> showUnit(course, level, unit);
+    private void showExam(UnitContext unitContext) {
+        currentViewRefresh = () -> showUnit(unitContext);
 
-        Exam exam = courseController.getVisibleUnitExam(unit);
+        Exam exam = courseController.getVisibleUnitExam(unitContext.getUnit());
 
         if (exam == null) {
             return;
@@ -199,19 +194,9 @@ public class MainFrame extends JFrame {
         appPanel.clearBreadcrumbs();
         appPanel.setBreadcrumbsVisible(false);
 
-        ExamAttempt attempt = examController.startExam(
-                course,
-                level.getDifficulty(),
-                unit,
-                exam
-        );
+        ExamAttempt attempt = examController.startExam(unitContext, exam);
 
-        ExamPanel examPanel = new ExamPanel(
-                attempt,
-                exerciseViewFactory,
-                examController,
-                () -> backToUnit(course, level, unit)
-        );
+        ExamPanel examPanel = new ExamPanel(attempt, exerciseViewFactory, examController, () -> backToUnit(unitContext));
 
         appPanel.showPanelWithoutProfileButton(examPanel);
         cardLayout.show(contentPanel, APP);
@@ -226,55 +211,30 @@ public class MainFrame extends JFrame {
         repaint();
     }
 
-    private void backToUnit(
-            Course course,
-            DifficultyLevel level,
-            Unit unit
-    ) {
+    private void backToUnit(UnitContext unitContext) {
         appPanel.setBreadcrumbsVisible(true);
-        showUnit(course, level, unit);
+        showUnit(unitContext);
     }
 
-    private void setBreadcrumbs(
-            Course course,
-            DifficultyLevel level,
-            Unit unit,
-            Section section
-    ) {
+    private void resetBreadcrumbs() {
         appPanel.clearBreadcrumbs();
         appPanel.addBreadcrumb("Home", this::showHome);
         appPanel.setBreadcrumbsVisible(true);
+    }
 
-        if (course == null) {
-            return;
-        }
+    private void setCourseBreadcrumbs(Course course) {
+        resetBreadcrumbs();
+        appPanel.addBreadcrumb(course.getTitle(), () -> showCourse(course));
+    }
 
-        appPanel.addBreadcrumb(
-                course.getTitle(),
-                () -> showCourse(course)
-        );
+    private void setDifficultyBreadcrumbs(Course course, DifficultyLevel level) {
+        setCourseBreadcrumbs(course);
+        appPanel.addBreadcrumb(level.getDifficulty().getFeatureName(), () -> showDifficulty(course, level));
+    }
 
-        if (level == null) {
-            return;
-        }
-
-        appPanel.addBreadcrumb(
-                level.getDifficulty().getFeatureName(),
-                () -> showDifficulty(course, level)
-        );
-
-        if (unit == null) {
-            return;
-        }
-
-        appPanel.addBreadcrumb(
-                unit.getTitle(),
-                () -> showUnit(course, level, unit)
-        );
-
-        if (section != null) {
-            appPanel.addBreadcrumb(section.getTitle(), null);
-        }
+    private void setUnitBreadcrumbs(UnitContext unitContext) {
+        setDifficultyBreadcrumbs(unitContext.getCourse(), unitContext.getDifficultyLevel());
+        appPanel.addBreadcrumb(unitContext.getUnit().getTitle(), () -> showUnit(unitContext));
     }
 
     private void showContent(JComponent component) {
