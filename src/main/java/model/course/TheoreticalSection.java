@@ -25,6 +25,6 @@ public class TheoreticalSection extends Section {
 
     @Override
     public String toString() {
-        return "TheoreticalSection: " + apostrophe(getTitle());
+        return "Theoretical Section: " + apostrophe(getTitle());
     }
 }

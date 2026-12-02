@@ -47,6 +47,7 @@ public class CompletePhraseExercise extends Exercise {
 
     @Override
     public String toString() {
-        return "Exercise: " + apostrophe("Complete the phrase");
+        String toReturn = super.toString();
+        return toReturn + apostrophe("Complete the phrase");
     }
 }

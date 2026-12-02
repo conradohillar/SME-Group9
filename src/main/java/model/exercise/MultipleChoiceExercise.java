@@ -58,6 +58,7 @@ public class MultipleChoiceExercise extends Exercise {
 
     @Override
     public String toString() {
-        return "Exercise: " + apostrophe("Multiple Choice");
+        String toReturn = super.toString();
+        return toReturn + apostrophe("Multiple choice");
     }
 }

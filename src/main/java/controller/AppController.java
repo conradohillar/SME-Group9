@@ -17,7 +17,7 @@ import java.util.function.Consumer;
 public class AppController implements ControllerInterface {
     private static final AppController instance = new AppController();
     private MainFrame mainFrame;
-
+    private List<String> logHistory = new ArrayList<>();
     private final FeatureController featureController = FeatureController.getInstance();
 
     private AppController() {
@@ -142,5 +142,9 @@ public class AppController implements ControllerInterface {
         logs.add("\n");
         logs.add("uiEnabled: " + isUIEnabled());
         return logs.toArray(String[]::new);
+    }
+
+    public List<String> getLogHistory() {
+        return logHistory;
     }
 }

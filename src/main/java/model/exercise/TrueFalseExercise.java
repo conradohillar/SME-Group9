@@ -33,6 +33,7 @@ public class TrueFalseExercise extends Exercise {
 
     @Override
     public String toString() {
-        return "Exercise: " + apostrophe("True or False");
+        String toReturn = super.toString();
+        return toReturn + apostrophe("True or False");
     }
 }

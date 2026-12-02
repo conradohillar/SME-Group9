@@ -39,6 +39,7 @@ public class OpenEndedExercise extends Exercise {
 
     @Override
     public String toString() {
-        return "Exercise: " + apostrophe("Open Ended question");
+        String toReturn = super.toString();
+        return toReturn + apostrophe("Open Ended Question");
     }
 }

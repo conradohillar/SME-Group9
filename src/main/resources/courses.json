@@ -12,7 +12,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: What Makes a Habit Healthy?",
+                "title": "What Makes a Habit Healthy?",
                 "description": "Learn the basics of healthy daily habits.",
                 "materials": [
                   {
@@ -27,7 +27,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Check Your Habits",
+                "title": "Check Your Habits",
                 "description": "Identify everyday choices that support well-being.",
                 "exercises": [
                   {
@@ -91,7 +91,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Building a Balanced Plate",
+                "title": "Building a Balanced Plate",
                 "description": "Explore the role of variety and balance in everyday meals.",
                 "materials": [
                   {
@@ -106,7 +106,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Food Choices",
+                "title": "Food Choices",
                 "description": "Practice identifying balanced food choices.",
                 "exercises": [
                   {
@@ -170,7 +170,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Why Sleep Matters",
+                "title": "Why Sleep Matters",
                 "description": "Understand how sleep supports daily functioning.",
                 "materials": [
                   {
@@ -185,7 +185,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Sleep Scenarios",
+                "title": "Sleep Scenarios",
                 "description": "Apply sleep-hygiene principles to common situations.",
                 "exercises": [
                   {
@@ -248,7 +248,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Habit Formation",
+                "title": "Habit Formation",
                 "description": "Explore how cues, repetition and realistic goals can support lasting habits.",
                 "materials": [
                   {
@@ -263,7 +263,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Design a Routine",
+                "title": "Design a Routine",
                 "description": "Apply habit-building ideas to a realistic scenario.",
                 "exercises": [
                   {
@@ -333,7 +333,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Understanding Waste",
+                "title": "Understanding Waste",
                 "description": "Learn the difference between reducing, reusing and recycling.",
                 "materials": [
                   {
@@ -348,7 +348,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Sort the Choices",
+                "title": "Sort the Choices",
                 "description": "Identify simple ways to reduce household waste.",
                 "exercises": [
                   {
@@ -407,7 +407,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Everyday Energy Use",
+                "title": "Everyday Energy Use",
                 "description": "Explore simple actions that can reduce unnecessary energy use.",
                 "materials": [
                   {
@@ -422,7 +422,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Energy-Saving Choices",
+                "title": "Energy-Saving Choices",
                 "description": "Choose practical ways to avoid wasting energy.",
                 "exercises": [
                   {
@@ -486,7 +486,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Choosing How to Travel",
+                "title": "Choosing How to Travel",
                 "description": "Compare everyday transport options and their environmental impacts.",
                 "materials": [
                   {
@@ -501,7 +501,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Travel Decisions",
+                "title": "Travel Decisions",
                 "description": "Apply transport choices to everyday journeys.",
                 "exercises": [
                   {
@@ -560,7 +560,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Evidence and Green Claims",
+                "title": "Evidence and Green Claims",
                 "description": "Learn to assess environmental claims using evidence and context.",
                 "materials": [
                   {
@@ -571,7 +571,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Assess a Claim",
+                "title": "Assess a Claim",
                 "description": "Identify what evidence is needed to evaluate a sustainability claim.",
                 "exercises": [
                   {
@@ -641,7 +641,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Working with Numbers",
+                "title": "Working with Numbers",
                 "description": "Review the four basic arithmetic operations.",
                 "materials": [
                   {
@@ -652,7 +652,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Arithmetic Practice",
+                "title": "Arithmetic Practice",
                 "description": "Practice basic calculations.",
                 "exercises": [
                   {
@@ -715,7 +715,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Parts of a Whole",
+                "title": "Parts of a Whole",
                 "description": "Understand simple fractions and their decimal equivalents.",
                 "materials": [
                   {
@@ -726,7 +726,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Fraction Practice",
+                "title": "Fraction Practice",
                 "description": "Recognize equivalent representations of numbers.",
                 "exercises": [
                   {
@@ -785,7 +785,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Expressions and Variables",
+                "title": "Expressions and Variables",
                 "description": "Learn how variables represent unknown or changing values.",
                 "materials": [
                   {
@@ -796,7 +796,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Algebra Basics",
+                "title": "Algebra Basics",
                 "description": "Interpret expressions and simple equations.",
                 "exercises": [
                   {
@@ -855,7 +855,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Solving Equations",
+                "title": "Solving Equations",
                 "description": "Use inverse operations to solve simple equations.",
                 "materials": [
                   {
@@ -866,7 +866,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Solve for the Unknown",
+                "title": "Solve for the Unknown",
                 "description": "Practice solving one-step and two-step equations.",
                 "exercises": [
                   {
@@ -925,7 +925,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Understanding Functions",
+                "title": "Understanding Functions",
                 "description": "Evaluate functions and interpret input-output relationships.",
                 "materials": [
                   {
@@ -940,7 +940,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Evaluate a Function",
+                "title": "Evaluate a Function",
                 "description": "Calculate outputs from simple functions.",
                 "exercises": [
                   {
@@ -994,7 +994,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Angles and Trigonometric Ratios",
+                "title": "Angles and Trigonometric Ratios",
                 "description": "Review basic sine, cosine and tangent values.",
                 "materials": [
                   {
@@ -1068,7 +1068,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Understanding Limits",
+                "title": "Understanding Limits",
                 "description": "Explore limits of simple functions.",
                 "materials": [
                   {
@@ -1083,7 +1083,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Calculate Limits",
+                "title": "Calculate Limits",
                 "description": "Evaluate limits for simple continuous expressions.",
                 "exercises": [
                   {
@@ -1142,7 +1142,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Derivatives",
+                "title": "Derivatives",
                 "description": "Learn the power rule for differentiating polynomial terms.",
                 "materials": [
                   {
@@ -1157,7 +1157,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Differentiate",
+                "title": "Differentiate",
                 "description": "Apply the power rule to simple functions.",
                 "exercises": [
                   {
@@ -1211,7 +1211,7 @@
             "sections": [
               {
                 "type": "THEORETICAL",
-                "title": "Theory: Antiderivatives",
+                "title": "Antiderivatives",
                 "description": "Connect integration with reversing differentiation.",
                 "materials": [
                   {
@@ -1226,7 +1226,7 @@
               },
               {
                 "type": "PRACTICAL",
-                "title": "Practice: Integration Practice",
+                "title": "Integration Practice",
                 "description": "Recognize simple antiderivatives.",
                 "exercises": [
                   {

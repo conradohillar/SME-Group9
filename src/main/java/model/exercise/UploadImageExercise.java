@@ -25,6 +25,7 @@ public class UploadImageExercise extends Exercise {
 
     @Override
     public String toString() {
-        return "Exercise: " + apostrophe("Upload an Image");
+        String toReturn = super.toString();
+        return toReturn + apostrophe("Upload an image");
     }
 }

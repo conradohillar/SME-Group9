@@ -6,6 +6,8 @@ import utils.ErrorCodes;
 import utils.FeatureActivationException;
 
 import java.lang.Boolean;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 
 public class FeatureController implements LoggableState {
@@ -25,17 +27,20 @@ public class FeatureController implements LoggableState {
     public void activate(FeatureType featureType) {
         // the following is not an error but a useful message to print later. We capture the exception so no crashing occurs
         if (this.isActive(featureType)) {
+            AppController.getInstance().getLogHistory().add(LocalDateTime.now() + ": Tried activating " + featureType + ". Not activated since it is already active.");
             throw new FeatureActivationException(ErrorCodes.ALREADY_IN_REQUESTED_STATE, featureType + " is already activated.");
         }
 
         // we have to check if all dependencies are being met
         for (FeatureType parentFeature : featureType.getDependencies()) {
             if (!activationsMap.get(parentFeature)) {
+                AppController.getInstance().getLogHistory().add(LocalDateTime.now() + ": Tried activating " + featureType + ". Not activated since its parent feature is not activate.");
                 throw new FeatureActivationException(ErrorCodes.MISSING_DEPENDENCY, "Parent feature " + parentFeature + " is not activated. Activate " + parentFeature + " to automatically activate " + featureType + ".");
             }
         }
         featureType.getHandler().activate();
         activationsMap.put(featureType, true);
+        AppController.getInstance().getLogHistory().add(LocalDateTime.now() + ": " + featureType + " feature activated.");
 
         // when we activate a feature, we reactivate all child features as well (design choice)
         for (FeatureType childFeature : featureType.getChildrenFeatures()) {
@@ -47,6 +52,7 @@ public class FeatureController implements LoggableState {
         validateMandatory(featureType);
         // the following is not an error but a useful message to print later
         if (!this.isActive(featureType)) {
+            AppController.getInstance().getLogHistory().add(LocalDateTime.now() + ": Tried deactivating " + featureType + ". Not deactivated since it is already deactive.");
             throw new FeatureActivationException(ErrorCodes.ALREADY_IN_REQUESTED_STATE, featureType + " is already deactivated.");
         }
         validateDeactivation(featureType);
@@ -55,6 +61,7 @@ public class FeatureController implements LoggableState {
 
     private void validateMandatory(FeatureType featureType) {
         if (!featureType.canBeDeactivated()) {
+            AppController.getInstance().getLogHistory().add(LocalDateTime.now() + ": Tried deactivating " + featureType + ". Not deactivated since it is a mandatory feature.");
             throw new FeatureActivationException(ErrorCodes.MANDATORY_FEATURE, "Feature " + featureType.name() + " is mandatory, it cannot be deactivated.");
         }
     }
@@ -78,6 +85,8 @@ public class FeatureController implements LoggableState {
         }
         featureType.getHandler().deactivate();
         activationsMap.put(featureType, false);
+        AppController.getInstance().getLogHistory().add(LocalDateTime.now() + ": " + featureType + " feature deactivated.");
+
     }
 
     public boolean isActive(FeatureType featureType) {

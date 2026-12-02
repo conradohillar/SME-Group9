@@ -68,9 +68,13 @@ public class CLIController {
                     },
                 "deactivate [feature1 feature 2 ... featureN]"
         ),
-        LOG(
+        LOGSTATE(
                 _ -> Arrays.stream(AppController.getInstance().getStateAsLog()).forEach(System.out::println),
-                "log"
+                "logState"
+        ),
+        LOGHISTORY(
+                _ -> AppController.getInstance().getLogHistory().forEach(System.out::println),
+                "logHistory"
         ),
         ENABLEUI(
                 _-> AppController.getInstance().enableUIView(),

@@ -46,7 +46,7 @@ public class UnitPanel extends JPanel {
 
     private void addSections(VerticalListPanel panel, List<Section> sections, Consumer<Section> onSectionSelected) {
         for (Section section : sections) {
-            JButton sectionButton = new CenteredActionButton(section.getTitle(), 350, 40, () -> onSectionSelected.accept(section));
+            JButton sectionButton = new CenteredActionButton(section.toString(), 350, 40, () -> onSectionSelected.accept(section));
             panel.addItem(sectionButton);
         }
     }

@@ -55,4 +55,9 @@ public abstract class Exercise extends Feature {
     }
 
     public abstract <R> R accept(ExerciseVisitor<R> visitor);
+
+    @Override
+    public String toString() {
+        return "Exercise: ";
+    }
 }
