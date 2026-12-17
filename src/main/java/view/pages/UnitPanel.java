@@ -3,9 +3,11 @@ package view.pages;
 
 import controller.CourseController;
 import controller.ExamController;
+import model.course.Course;
 import model.course.Section;
 import model.course.Unit;
 import model.course.ExamAttempt;
+import utils.UnitContext;
 import view.SubscriberPanel;
 import view.components.CenteredActionButton;
 import view.components.PageHeading;
@@ -22,15 +24,17 @@ public class UnitPanel extends SubscriberPanel {
 
     private final ExamController examController;
     private final CourseController courseController;
+    private final Course course;
     private final Unit unit;
     private final Consumer<Section> onSectionSelected;
     private final Consumer<Unit> onExamSelected;
 
-    public UnitPanel(Unit unit, Consumer<Section> onSectionSelected, Consumer<Unit> onExamSelected) {
+    public UnitPanel(UnitContext unitContext, Consumer<Section> onSectionSelected, Consumer<Unit> onExamSelected) {
         examController = ExamController.getInstance();
         courseController = CourseController.getInstance();
 
-        this.unit = unit;
+        this.course = unitContext.getCourse();
+        this.unit = unitContext.getUnit();
         this.onSectionSelected = Objects.requireNonNull(onSectionSelected, "onSectionSelected cannot be null");
         this.onExamSelected = Objects.requireNonNull(onExamSelected, "onExamSelected cannot be null");
 
@@ -85,12 +89,27 @@ public class UnitPanel extends SubscriberPanel {
         } else {
             JButton examButton = createExamButton(unit, onExamSelected);
             examButton.setText("Retake unit exam. Last attempt: Score = " + latestAttempt.getScore());
-            examButton.setForeground(Theme.INCORRECT_COLOR);
+            if (courseController.isUnitUnlocked(course, unit)) {
+                examButton.setForeground(Theme.INCORRECT_COLOR);
+            }
             panel.addItem(examButton);
         }
     }
 
     private JButton createExamButton(Unit unit, Consumer<Unit> onExamSelected) {
-        return new CenteredActionButton("Take unit exam", 350, 40, () -> onExamSelected.accept(unit));
+        JButton examButton = new CenteredActionButton("Take unit exam", 350, 40, () -> {
+            if (courseController.isUnitUnlocked(course, unit)) {
+                onExamSelected.accept(unit);
+            }
+        });
+
+        String lockedReason = courseController.getUnitLockedReason(course, unit);
+
+        if (lockedReason != null) {
+            examButton.setForeground(UIManager.getColor("Button.disabledText"));
+            examButton.setToolTipText(lockedReason);
+        }
+
+        return examButton;
     }
 }

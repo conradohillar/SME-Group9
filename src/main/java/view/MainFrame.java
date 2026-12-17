@@ -133,7 +133,7 @@ public class MainFrame extends JFrame {
         setUnitBreadcrumbs(unitContext);
 
         UnitPanel unitPanel = new UnitPanel(
-                unitContext.getUnit(),
+                unitContext,
                 section -> showSection(unitContext, section),
                 selectedUnit -> showExam(new UnitContext(
                         unitContext.getCourse(),
