@@ -54,7 +54,7 @@ public class CourseController {
     // difficulty levels --------------------------------------
 
     public boolean isDifficultyLevelUnlocked(Course course, DifficultyLevel difficultyLevel) {
-        if (!shouldShowExam()) {
+        if (!isProgressionGatedByExams()) {
             return true;
         }
         Student currentStudent = getCurrentStudent();
@@ -128,7 +128,7 @@ public class CourseController {
     }
 
     public boolean isUnitUnlocked(Course course, Unit unit) {
-        if (!shouldShowExam()) {
+        if (!isProgressionGatedByExams()) {
             return true;
         }
 
@@ -150,7 +150,7 @@ public class CourseController {
     }
 
     public boolean isUnitLockedBySubscriptionLimit(Course course, Unit unit) {
-        if (!shouldShowExam()) {
+        if (!isProgressionGatedByExams()) {
             return false;
         }
 
@@ -217,7 +217,7 @@ public class CourseController {
         return featureController.isActive(section.getFeatureType());
     }
 
-    public boolean shouldShowExam() {
+    private boolean isProgressionGatedByExams() {
         return featureController.isActive(FeatureType.EXAM);
     }
 
