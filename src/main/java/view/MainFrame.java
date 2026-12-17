@@ -24,6 +24,7 @@ public class MainFrame extends JFrame {
     private final AuthController authController = AuthController.getInstance();
     private final ExamController examController = ExamController.getInstance();
     private final CourseController courseController = CourseController.getInstance();
+    private final AppController appController = AppController.getInstance();
 
     private AppPanel appPanel;
     private final LoginPanel loginPanel;
@@ -76,6 +77,7 @@ public class MainFrame extends JFrame {
 
     private void showHome() {
         onFeaturesChanged = null;
+        appController.setLocation("Home", null, null, null);
 
         appPanel.setChatbotContext(false);
         appPanel.showHome();
@@ -85,6 +87,7 @@ public class MainFrame extends JFrame {
 
     private void showUser() {
         onFeaturesChanged = null;
+        appController.setLocation("User Preferences", null, null, null);
 
         appPanel.setChatbotContext(false);
 
@@ -96,6 +99,7 @@ public class MainFrame extends JFrame {
 
     private void showCourse(Course course) {
         onFeaturesChanged = null;
+        appController.setLocation("Course", course.getTitle(), null, null);
 
         setCourseBreadcrumbs(course);
 
@@ -109,6 +113,7 @@ public class MainFrame extends JFrame {
 
     private void showDifficulty(Course course, DifficultyLevel level) {
         onFeaturesChanged = null;
+        appController.setLocation("Difficulty level " + level.getDifficulty().getFeatureName(), course.getTitle(), null, null);
 
         setDifficultyBreadcrumbs(course, level);
 
@@ -123,6 +128,7 @@ public class MainFrame extends JFrame {
 
     private void showUnit(UnitContext unitContext) {
         onFeaturesChanged = null;
+        appController.setLocation("Unit", unitContext.getCourse().getTitle(), unitContext.getUnit().getTitle(), null);
 
         setUnitBreadcrumbs(unitContext);
 
@@ -141,6 +147,7 @@ public class MainFrame extends JFrame {
 
     private void showSection(UnitContext unitContext, Section section) {
         onFeaturesChanged = () -> showUnit(unitContext);
+        appController.setLocation("Section", unitContext.getCourse().getTitle(), unitContext.getUnit().getTitle(), section.getTitle());
 
         setUnitBreadcrumbs(unitContext);
         appPanel.addBreadcrumb(section.getTitle(), null);
@@ -158,6 +165,7 @@ public class MainFrame extends JFrame {
         if (exam == null) {
             return;
         }
+        appController.setLocation("Exam", unitContext.getCourse().getTitle(), unitContext.getUnit().getTitle(), exam.getTitle());
 
         appPanel.setChatbotContext(false);
         appPanel.clearBreadcrumbs();

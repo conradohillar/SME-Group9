@@ -1,18 +1,20 @@
-package features.classes;
+package features.online_classes.view;
 
 import javax.swing.*;
 import javax.swing.event.HyperlinkEvent;
 import java.awt.*;
 import java.net.URI;
 
-final class ClassRequestPopup {
+// a small helper only the feature uses
+public final class ClassRequestPopup {
 
+    // TODO: do not create the link here, but rather get it from a real model
     private static final String MEET_LINK = "https://meet.google.com/abc-defg-hij";
 
     private ClassRequestPopup() {
     }
 
-    static void show(Component parent, String classType) {
+    public static void show(Component parent, String classType) {
         JEditorPane message = new JEditorPane();
         message.setContentType("text/html");
         message.setEditable(false);

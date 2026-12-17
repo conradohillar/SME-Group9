@@ -6,7 +6,6 @@ import model.course.Unit;
 
 // parameter object to locate a unit. Composed of course, difficulty level and unit.
 // fix for the "data clump" + "long parameter list" bad code smells
-
 public class UnitContext {
     Course course;
     DifficultyLevel difficultyLevel;

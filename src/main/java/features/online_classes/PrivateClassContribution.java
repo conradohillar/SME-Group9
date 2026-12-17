@@ -1,5 +1,6 @@
-package features.classes;
+package features.online_classes;
 
+import features.online_classes.view.PrivateClassButton;
 import framework.FeatureUIContribution;
 import framework.UISlot;
 import model.feature.FeatureType;

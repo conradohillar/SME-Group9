@@ -1,0 +1,19 @@
+=== Bug report, 2026-12-17T17:55:35.929229 ===
+Reporter: chillar (free tier)
+Page: Difficulty level Elementary
+Course: An Introduction to Mathematics
+Description:
+hoplaaaaa
+Log snapshot:
+  (empty)
+
+=== Bug report, 2026-12-17T17:58:40.756992 ===
+Reporter: chillar (free tier)
+Page: Difficulty level Elementary
+Course: An Introduction to Mathematics
+Description:
+rerpot 2
+Log snapshot:
+  2026-12-17T17:55:41.121929: BUG_REPORT feature deactivated.
+  2026-12-17T17:58:35.252560: BUG_REPORT feature activated.
+

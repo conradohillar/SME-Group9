@@ -24,7 +24,8 @@ public enum FeatureType {
     GROUP_CLASS                 (true, new HashSet<>(Set.of(FeatureType.ONLINE_CLASS))),
     PRIVATE_CLASS               (true, new HashSet<>(Set.of(FeatureType.ONLINE_CLASS))),
     PRACTICAL_SECTION           (true, new PracticalSectionFeatureHandler(), new HashSet<>(Set.of(FeatureType.EXERCISE))),
-    AI_CHATBOT                  (true);
+    AI_CHATBOT                  (true),
+    BUG_REPORT                  (true);
 
     private final boolean canBeDeactivated;
     private final FeatureHandler handler;

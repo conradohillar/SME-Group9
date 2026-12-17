@@ -1,11 +1,16 @@
 package framework;
 
+import controller.AuthController;
 import database.Database;
 import model.course.Course;
 import model.course.Section;
 import model.course.Unit;
 import model.exercise.Exercise;
 import model.feature.Feature;
+import model.user.Student;
+import model.user.SubscriptionTier;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -17,6 +22,18 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ExtensionContractTest {
+    private final String user = "extensionContractTest";
+
+    @BeforeEach
+    void setUp() {
+        Database.getInstance().addStudent(new Student(user, user, user, SubscriptionTier.FREE));
+        assertTrue(AuthController.getInstance().login(user, user));
+    }
+
+    @AfterEach
+    void tearDown() {
+        Database.getInstance().removeStudent(user);
+    }
 
     static List<FeatureUIContribution> uiContributions() {
         return ExtensionRegistry.UI_CONTRIBUTIONS;

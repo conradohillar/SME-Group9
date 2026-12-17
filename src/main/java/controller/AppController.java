@@ -7,6 +7,8 @@ import model.feature.FeatureType;
 import model.user.Student;
 import model.feature.ErrorCodes;
 import model.feature.FeatureActivationException;
+import model.navigation.Location;
+import model.navigation.NavigationState;
 import database.Populator;
 import utils.Subscriber;
 import view.MainFrame;
@@ -155,5 +157,9 @@ public class AppController implements ControllerInterface {
 
     public List<String> getLogHistory() {
         return logHistory;
+    }
+
+    public void setLocation(String page, String course, String unit, String section) {
+        NavigationState.getInstance().setCurrent(new Location(page, course, unit, section));
     }
 }
