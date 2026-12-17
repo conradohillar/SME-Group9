@@ -21,7 +21,6 @@ public class PracticalSectionPanel extends JPanel {
         VerticalListPanel contentPanel = new VerticalListPanel(10);
 
         for (ExercisePanel exercise : this.exercises) {
-            exercise.setOnHintUsed(this::updateHintButtons);
             contentPanel.addItem(exercise);
         }
 
@@ -39,11 +38,5 @@ public class PracticalSectionPanel extends JPanel {
         }
 
         submitButton.setEnabled(false);
-    }
-
-    private void updateHintButtons() {
-        for (ExercisePanel exercise : exercises) {
-            exercise.updateHintButton();
-        }
     }
 }

@@ -1,7 +1,6 @@
 package model.feature;
 
 import model.LoggableState;
-import utils.Publisher;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +12,7 @@ import java.util.function.Predicate;
     The design is so that features are default-activated, methods need to override activate() and deactivate()
     to truly do something.
 */
-public abstract class Feature extends Publisher implements LoggableState {
+public abstract class Feature implements LoggableState {
     private final FeatureType featureType;
 
     protected Feature(FeatureType featureType) {

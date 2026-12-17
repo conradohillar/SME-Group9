@@ -2,12 +2,13 @@
 package view.pages;
 
 import controller.UserController;
+import view.SubscriberPanel;
 import view.utils.Theme;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class UserPanel extends JPanel {
+public class UserPanel extends SubscriberPanel {
 
     private final UserController controller;
 
@@ -44,7 +45,7 @@ public class UserPanel extends JPanel {
         add(mainPanel);
 
         configureActionListeners();
-        refreshAccountInformation();
+        render();
     }
 
     private JPanel createMainPanel() {
@@ -174,14 +175,11 @@ public class UserPanel extends JPanel {
             } else {
                 controller.upgradeSubscription();
             }
-
-            refreshAccountInformation();
         });
 
         buyHintButton.addActionListener(e -> {
             try {
                 controller.buyHint();
-                refreshAccountInformation();
             } catch (IllegalArgumentException ex) {
                 JOptionPane.showMessageDialog(this, ex.getMessage());
             }
@@ -190,14 +188,14 @@ public class UserPanel extends JPanel {
         buyUnitButton.addActionListener(e -> {
             try {
                 controller.buyUnit();
-                refreshAccountInformation();
             } catch (IllegalArgumentException ex) {
                 JOptionPane.showMessageDialog(this, ex.getMessage());
             }
         });
     }
 
-    private void refreshAccountInformation() {
+    @Override
+    protected void render() {
         boolean premium = controller.isPremium();
 
         updateSubscriptionInformation(premium, controller.shouldShowSubscription());

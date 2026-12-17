@@ -3,6 +3,7 @@ package view.pages;
 
 import controller.CourseController;
 import model.course.Course;
+import view.SubscriberPanel;
 import view.components.AIChatButton;
 import view.components.AIChatPanel;
 import view.components.CenteredActionButton;
@@ -17,7 +18,7 @@ import java.util.*;
 import java.util.List;
 import java.util.function.Consumer;
 
-public class AppPanel extends JPanel {
+public class AppPanel extends SubscriberPanel {
 
     private static final int CHAT_WIDTH = 320;
     private static final int CHAT_HEIGHT = 400;
@@ -174,6 +175,11 @@ public class AppPanel extends JPanel {
 
     public void setChatbotContext(boolean insideCourse) {
         this.insideCourse = insideCourse;
+        updateChatbotVisibility();
+    }
+
+    @Override
+    protected void render() {
         updateChatbotVisibility();
     }
 

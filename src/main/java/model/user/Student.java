@@ -6,6 +6,8 @@ import model.feature.Feature;
 import model.feature.FeatureType;
 import model.subscription.Subscription;
 import model.subscription.SubscriptionTier;
+import utils.Publisher;
+import utils.Subscriber;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -23,7 +25,8 @@ public class Student extends User {
     private final WeeklyQuota unitQuota;
     private final StudentPreferences studentPreferences;
 
-    private final StudentProgress progress = new StudentProgress();
+    private final Publisher events = new Publisher();
+    private final StudentProgress progress = new StudentProgress(events::notifySubscribers);
 
     @JsonCreator
     public Student(@JsonProperty("firstName")String name, @JsonProperty("username")String username, @JsonProperty("password")String password, @JsonProperty("subscriptionTier")SubscriptionTier tier) {
@@ -31,7 +34,17 @@ public class Student extends User {
         this.subscription = new Subscription(tier);
         this.hintQuota = new WeeklyQuota(subscription::getMaxHintsPerWeek);
         this.unitQuota = new WeeklyQuota(subscription::getMaxUnitsPerWeek);
-        this.studentPreferences = new StudentPreferences(true, true ,true); // by default everything is enabled
+        this.studentPreferences = new StudentPreferences(true, true ,true, events::notifySubscribers); // by default everything is enabled
+    }
+
+    /* --------- subscribers --------- */
+
+    public void subscribe(Subscriber subscriber) {
+        events.subscribe(subscriber);
+    }
+
+    public void unsubscribe(Subscriber subscriber) {
+        events.unsubscribe(subscriber);
     }
 
     /* --------- coins --------- */
@@ -48,6 +61,7 @@ public class Student extends User {
             throw new IllegalArgumentException("Cannot add coins to a premium tier.");
         }
         this.coins += coins;
+        events.notifySubscribers();
     }
 
     public boolean spendCoins(int coins) {
@@ -61,6 +75,7 @@ public class Student extends User {
             return false;
         }
         this.coins -= coins;
+        events.notifySubscribers();
 
         return true;
     }
@@ -81,6 +96,7 @@ public class Student extends User {
             return; // reject activity for an earlier date
         }
         lastActivityDate = day;
+        events.notifySubscribers();
     }
 
     /* --------- streak --------- */
@@ -141,6 +157,7 @@ public class Student extends User {
             throw new IllegalStateException(exhaustedMessage);
         }
         quota.use();
+        events.notifySubscribers();
     }
 
     private void buyQuota(WeeklyQuota quota, int price, String unlimitedMessage) {
@@ -149,6 +166,7 @@ public class Student extends User {
         }
         if (spendCoins(price)) {
             quota.addPurchase();
+            events.notifySubscribers();
         }
     }
 
@@ -164,6 +182,7 @@ public class Student extends User {
 
     public void changeSubscription(SubscriptionTier newTier) {
         subscription.changeTier(newTier);
+        events.notifySubscribers();
     }
 
     /* --------- preferences --------- */

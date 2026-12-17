@@ -4,6 +4,7 @@ package view.pages;
 import controller.ExerciseController;
 import utils.datatype.ContentType;
 import model.exercise.Exercise;
+import view.SubscriberPanel;
 import view.pages.exerciseTypes.ExerciseView;
 import view.utils.Theme;
 
@@ -11,13 +12,11 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.Objects;
 
-public class ExercisePanel extends JPanel {
+public class ExercisePanel extends SubscriberPanel {
 
     private final Exercise exercise;
     private final ExerciseView exerciseView;
     private final ExerciseController exerciseController;
-
-    private Runnable onHintUsed = () -> {};
 
     private final JButton hintButton;
     private final JLabel hint;
@@ -67,13 +66,17 @@ public class ExercisePanel extends JPanel {
 
         add(sidePanel, BorderLayout.EAST);
 
-        updateHintButton();
+        render();
 
         hintButton.addActionListener(e -> handleHintRequest());
     }
 
-    public void setOnHintUsed(Runnable onHintUsed) {
-        this.onHintUsed = Objects.requireNonNull(onHintUsed);
+    @Override
+    protected void render() {
+        updateHintButton();
+
+        revalidate();
+        repaint();
     }
 
     private void handleHintRequest() {
@@ -84,7 +87,6 @@ public class ExercisePanel extends JPanel {
         hintUsed = true;
         hint.setVisible(true);
         exerciseController.useHint();
-        onHintUsed.run();
 
         updateHintButton();
 
@@ -92,7 +94,7 @@ public class ExercisePanel extends JPanel {
         repaint();
     }
 
-    public void updateHintButton() {
+    private void updateHintButton() {
         boolean canShowHint = !hintUsed && exerciseController.shouldShowHint();
 
         hintButton.setEnabled(true); // we keep the button enabled because if not swing cannot show its tooltip

@@ -33,7 +33,7 @@ public class MainFrame extends JFrame {
 
     private AppPanel appPanel;
     private final LoginPanel loginPanel;
-    private Runnable currentViewRefresh;
+    private Runnable onFeaturesChanged;
 
     public MainFrame() {
         super("Learning Platform");
@@ -53,6 +53,12 @@ public class MainFrame extends JFrame {
         contentPanel.add(loginPanel, LOGIN);
 
         cardLayout.show(contentPanel, LOGIN);
+
+        AppController.getInstance().subscribeToFeatureChanges(() -> SwingUtilities.invokeLater(() -> {
+            if (onFeaturesChanged != null) {
+                onFeaturesChanged.run();
+            }
+        }));
     }
 
     private void showAppPanel(String username, String password) {
@@ -75,7 +81,7 @@ public class MainFrame extends JFrame {
     }
 
     private void showHome() {
-        currentViewRefresh = this::showHome;
+        onFeaturesChanged = null;
 
         appPanel.setChatbotContext(false);
         appPanel.showHome();
@@ -84,7 +90,7 @@ public class MainFrame extends JFrame {
     }
 
     private void showUser() {
-        currentViewRefresh = this::showUser;
+        onFeaturesChanged = null;
 
         appPanel.setChatbotContext(false);
 
@@ -95,7 +101,7 @@ public class MainFrame extends JFrame {
     }
 
     private void showCourse(Course course) {
-        currentViewRefresh = () -> showCourse(course);
+        onFeaturesChanged = null;
 
         setCourseBreadcrumbs(course);
 
@@ -108,7 +114,7 @@ public class MainFrame extends JFrame {
     }
 
     private void showDifficulty(Course course, DifficultyLevel level) {
-        currentViewRefresh = () -> showDifficulty(course, level);
+        onFeaturesChanged = null;
 
         setDifficultyBreadcrumbs(course, level);
 
@@ -122,14 +128,12 @@ public class MainFrame extends JFrame {
     }
 
     private void showUnit(UnitContext unitContext) {
-        currentViewRefresh = () -> showUnit(unitContext);
+        onFeaturesChanged = null;
 
         setUnitBreadcrumbs(unitContext);
 
         UnitPanel unitPanel = new UnitPanel(
                 unitContext.getUnit(),
-                courseController.getVisibleSections(unitContext.getUnit()),
-                courseController.getVisibleUnitExam(unitContext.getUnit()) != null,
                 section -> showSection(unitContext, section),
                 selectedUnit -> showExam(new UnitContext(
                         unitContext.getCourse(),
@@ -142,7 +146,7 @@ public class MainFrame extends JFrame {
     }
 
     private void showSection(UnitContext unitContext, Section section) {
-        currentViewRefresh = () -> showUnit(unitContext);
+        onFeaturesChanged = () -> showUnit(unitContext);
 
         setUnitBreadcrumbs(unitContext);
         appPanel.addBreadcrumb(section.getTitle(), null);
@@ -182,7 +186,7 @@ public class MainFrame extends JFrame {
     }
 
     private void showExam(UnitContext unitContext) {
-        currentViewRefresh = () -> showUnit(unitContext);
+        onFeaturesChanged = () -> showUnit(unitContext);
 
         Exam exam = courseController.getVisibleUnitExam(unitContext.getUnit());
 
@@ -200,15 +204,6 @@ public class MainFrame extends JFrame {
 
         appPanel.showPanelWithoutProfileButton(examPanel);
         cardLayout.show(contentPanel, APP);
-    }
-
-    public void refreshWholeView() {
-        if (currentViewRefresh != null) {
-            currentViewRefresh.run();
-        }
-
-        revalidate();
-        repaint();
     }
 
     private void backToUnit(UnitContext unitContext) {

@@ -4,11 +4,13 @@ public class Enrollment {
     private final Course course;
     private Difficulty difficulty;
     private int currentUnitIndex;
+    private final Runnable onChange;
 
-    public Enrollment(Course course) {
+    public Enrollment(Course course, Runnable onChange) {
         this.course = course;
         this.difficulty = Difficulty.ELEMENTARY;
         this.currentUnitIndex = 0;
+        this.onChange = onChange;
     }
 
     public Course getCourse() {
@@ -29,12 +31,14 @@ public class Enrollment {
     public void passUnit(Unit unit) {
         if (!unit.equals(course.getUnitsByDifficulty(difficulty).getLast())) {
             currentUnitIndex++;
+            onChange.run();
             return;
         }
         Difficulty next = difficulty.getNextDifficulty();
         if (next != null) {
             difficulty = next;
             currentUnitIndex = 0;
+            onChange.run();
         }
     }
 }

@@ -1,11 +1,15 @@
 package unit.model;
 
+import model.course.Course;
+import model.course.Topic;
 import model.subscription.SubscriptionTier;
 import model.user.Student;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import utils.Subscriber;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -97,5 +101,47 @@ public class StudentTest {
         freeStudent.recordActivity(LocalDate.now().plusDays(4));
         freeStudent.recordActivity(LocalDate.now().plusDays(6));
         assertEquals(1, freeStudent.getStreak());
+    }
+
+    @Test
+    void testAddCoinsNotifiesSubscriber() {
+        int[] notifications = {0};
+        freeStudent.subscribe(() -> notifications[0]++);
+
+        freeStudent.addCoins(1);
+
+        assertEquals(1, notifications[0]);
+    }
+
+    @Test
+    void testPreferenceChangeNotifiesSubscriber() {
+        int[] notifications = {0};
+        freeStudent.subscribe(() -> notifications[0]++);
+
+        freeStudent.getStudentPreferences().setHints(false);
+
+        assertEquals(1, notifications[0]);
+    }
+
+    @Test
+    void testEnrollNotifiesSubscriber() {
+        int[] notifications = {0};
+        freeStudent.subscribe(() -> notifications[0]++);
+
+        freeStudent.getProgress().enroll(new Course(Topic.MATH, "Title", "Description", List.of()));
+
+        assertEquals(1, notifications[0]);
+    }
+
+    @Test
+    void testUnsubscribedSubscriberIsNotNotified() {
+        int[] notifications = {0};
+        Subscriber counter = () -> notifications[0]++;
+        freeStudent.subscribe(counter);
+        freeStudent.unsubscribe(counter);
+
+        freeStudent.addCoins(1);
+
+        assertEquals(0, notifications[0]);
     }
 }

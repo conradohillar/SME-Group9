@@ -1,10 +1,12 @@
 
 package view.pages;
 
+import controller.CourseController;
 import controller.ExamController;
 import model.course.Section;
 import model.course.Unit;
 import model.course.ExamAttempt;
+import view.SubscriberPanel;
 import view.components.CenteredActionButton;
 import view.components.PageHeading;
 import view.components.VerticalListPanel;
@@ -16,17 +18,30 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
-public class UnitPanel extends JPanel {
+public class UnitPanel extends SubscriberPanel {
 
     private final ExamController examController;
+    private final CourseController courseController;
+    private final Unit unit;
+    private final Consumer<Section> onSectionSelected;
+    private final Consumer<Unit> onExamSelected;
 
-    public UnitPanel(Unit unit, List<Section> sections, boolean showExam, Consumer<Section> onSectionSelected, Consumer<Unit> onExamSelected) {
+    public UnitPanel(Unit unit, Consumer<Section> onSectionSelected, Consumer<Unit> onExamSelected) {
         examController = ExamController.getInstance();
+        courseController = CourseController.getInstance();
 
-        Objects.requireNonNull(onSectionSelected, "onSectionSelected cannot be null");
-        Objects.requireNonNull(onExamSelected, "onExamSelected cannot be null");
+        this.unit = unit;
+        this.onSectionSelected = Objects.requireNonNull(onSectionSelected, "onSectionSelected cannot be null");
+        this.onExamSelected = Objects.requireNonNull(onExamSelected, "onExamSelected cannot be null");
 
         setLayout(new BorderLayout());
+
+        render();
+    }
+
+    @Override
+    protected void render() {
+        removeAll();
 
         VerticalListPanel contentPanel = new VerticalListPanel(12);
 
@@ -35,13 +50,16 @@ public class UnitPanel extends JPanel {
 
         contentPanel.addItem(heading);
 
-        addSections(contentPanel, sections, onSectionSelected);
+        addSections(contentPanel, courseController.getVisibleSections(unit), onSectionSelected);
 
-        if (showExam) {
+        if (courseController.getVisibleUnitExam(unit) != null) {
             addExamStatus(contentPanel, unit, onExamSelected);
         }
 
         add(contentPanel, BorderLayout.CENTER);
+
+        revalidate();
+        repaint();
     }
 
     private void addSections(VerticalListPanel panel, List<Section> sections, Consumer<Section> onSectionSelected) {

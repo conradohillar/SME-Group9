@@ -2,11 +2,13 @@ package controller;
 
 import database.Database;
 import model.course.Course;
+import model.feature.FeatureModel;
 import model.feature.FeatureType;
 import model.user.Student;
 import utils.ErrorCodes;
 import utils.FeatureActivationException;
 import utils.Populator;
+import utils.Subscriber;
 import view.MainFrame;
 
 import javax.swing.*;
@@ -64,7 +66,6 @@ public class AppController implements ControllerInterface {
                 result = keepFirstError(result, changeFeatureState(activation, featureController::activate));
             }
         }
-        refreshUIView();
         CLIController.getInstance().printFeaturesStateAsLog(getFeaturesStateAsLog());
 
         return result.getErrorCode();
@@ -116,10 +117,18 @@ public class AppController implements ControllerInterface {
         return mainFrame != null && mainFrame.isVisible();
     }
 
-    public void refreshUIView() {
-        if(isUIEnabled()) {
-            SwingUtilities.invokeLater(() -> mainFrame.refreshWholeView());
-        }
+    public void subscribeToChanges(Subscriber subscriber) {
+        FeatureModel.getInstance().subscribe(subscriber);
+        AuthController.getInstance().getLoggedStudent().subscribe(subscriber);
+    }
+
+    public void unsubscribeFromChanges(Subscriber subscriber) {
+        FeatureModel.getInstance().unsubscribe(subscriber);
+        AuthController.getInstance().getLoggedStudent().unsubscribe(subscriber);
+    }
+
+    public void subscribeToFeatureChanges(Subscriber subscriber) {
+        FeatureModel.getInstance().subscribe(subscriber);
     }
 
     private List<String> getFeaturesStateAsLog() {

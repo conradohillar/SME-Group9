@@ -6,6 +6,7 @@ import controller.UserController;
 import model.course.Course;
 import model.course.DifficultyLevel;
 import model.course.Unit;
+import view.SubscriberPanel;
 import view.components.CenteredActionButton;
 import view.components.PageHeading;
 import view.components.VerticalListPanel;
@@ -19,10 +20,13 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
-public class DifficultyLevelPanel extends JPanel {
+public class DifficultyLevelPanel extends SubscriberPanel {
 
     private final CourseController courseController;
     private final UserController userController;
+    private final Course course;
+    private final DifficultyLevel difficultyLevel;
+    private final Consumer<Unit> onUnitSelected;
 
     public DifficultyLevelPanel(
             Course course,
@@ -32,11 +36,18 @@ public class DifficultyLevelPanel extends JPanel {
         courseController = CourseController.getInstance();
         userController = UserController.getInstance();
 
-        Objects.requireNonNull(course, "course cannot be null");
-        Objects.requireNonNull(difficultyLevel, "difficultyLevel cannot be null");
-        Objects.requireNonNull(onUnitSelected, "onUnitSelected cannot be null");
+        this.course = Objects.requireNonNull(course, "course cannot be null");
+        this.difficultyLevel = Objects.requireNonNull(difficultyLevel, "difficultyLevel cannot be null");
+        this.onUnitSelected = Objects.requireNonNull(onUnitSelected, "onUnitSelected cannot be null");
 
         setLayout(new GridBagLayout());
+
+        render();
+    }
+
+    @Override
+    protected void render() {
+        removeAll();
 
         VerticalListPanel unitsPanel = new VerticalListPanel(12);
 
@@ -71,6 +82,9 @@ public class DifficultyLevelPanel extends JPanel {
         }
 
         add(unitsPanel);
+
+        revalidate();
+        repaint();
     }
 
     private JPanel createClassRequestButtons() {

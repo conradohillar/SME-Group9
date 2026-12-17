@@ -13,6 +13,11 @@ import java.util.Map;
 public class StudentProgress {
     private final List<Enrollment> enrollments = new ArrayList<>();
     private final Map<Unit, ExamAttempt> examAttempts = new HashMap<>();
+    private final Runnable onChange;
+
+    public StudentProgress(Runnable onChange) {
+        this.onChange = onChange;
+    }
 
     /* --------- enrollments --------- */
 
@@ -23,7 +28,8 @@ public class StudentProgress {
         if (isEnrolledIn(course)) {
             throw new IllegalArgumentException("Already enrolled in this course.");
         }
-        enrollments.add(new Enrollment(course));
+        enrollments.add(new Enrollment(course, onChange));
+        onChange.run();
     }
 
     public boolean isEnrolledIn(Course course) {
@@ -47,6 +53,7 @@ public class StudentProgress {
             throw new IllegalArgumentException("This unit has already been approved.");
         }
         examAttempts.put(unit, attempt);
+        onChange.run();
     }
 
     public ExamAttempt getLatestExamAttempt(Unit unit) {

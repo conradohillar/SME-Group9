@@ -1,23 +1,20 @@
 package controller;
 
 import model.LoggableState;
+import model.feature.FeatureModel;
 import model.feature.FeatureType;
 import utils.ErrorCodes;
 import utils.FeatureActivationException;
 
-import java.lang.Boolean;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 
 public class FeatureController implements LoggableState {
     private static final FeatureController instance = new FeatureController();
-    private final Map<FeatureType, Boolean> activationsMap = new EnumMap<>(FeatureType.class);
+    private final FeatureModel featureModel = FeatureModel.getInstance();
 
     private FeatureController() {
-        for (FeatureType featureType : FeatureType.values()) {
-            activationsMap.put(featureType, true);
-        }
     }
 
     public static FeatureController getInstance() {
@@ -25,6 +22,14 @@ public class FeatureController implements LoggableState {
     }
 
     public void activate(FeatureType featureType) {
+        try {
+            activateWithChildren(featureType);
+        } finally {
+            featureModel.notifyChanged();
+        }
+    }
+
+    private void activateWithChildren(FeatureType featureType) {
         // the following is not an error but a useful message to print later. We capture the exception so no crashing occurs
         if (this.isActive(featureType)) {
             AppController.getInstance().getLogHistory().add(LocalDateTime.now() + ": Tried activating " + featureType + ". Not activated since it is already active.");
@@ -33,30 +38,34 @@ public class FeatureController implements LoggableState {
 
         // we have to check if all dependencies are being met
         for (FeatureType parentFeature : featureType.getDependencies()) {
-            if (!activationsMap.get(parentFeature)) {
+            if (!isActive(parentFeature)) {
                 AppController.getInstance().getLogHistory().add(LocalDateTime.now() + ": Tried activating " + featureType + ". Not activated since its parent feature is not activate.");
                 throw new FeatureActivationException(ErrorCodes.MISSING_DEPENDENCY, "Parent feature " + parentFeature + " is not activated. Activate " + parentFeature + " to automatically activate " + featureType + ".");
             }
         }
         featureType.getHandler().activate();
-        activationsMap.put(featureType, true);
+        featureModel.setActive(featureType, true);
         AppController.getInstance().getLogHistory().add(LocalDateTime.now() + ": " + featureType + " feature activated.");
 
         // when we activate a feature, we reactivate all child features as well (design choice)
         for (FeatureType childFeature : featureType.getChildrenFeatures()) {
-            activate(childFeature);
+            activateWithChildren(childFeature);
         }
     }
 
     public void deactivate(FeatureType featureType) {
-        validateMandatory(featureType);
-        // the following is not an error but a useful message to print later
-        if (!this.isActive(featureType)) {
-            AppController.getInstance().getLogHistory().add(LocalDateTime.now() + ": Tried deactivating " + featureType + ". Not deactivated since it is already deactive.");
-            throw new FeatureActivationException(ErrorCodes.ALREADY_IN_REQUESTED_STATE, featureType + " is already deactivated.");
+        try {
+            validateMandatory(featureType);
+            // the following is not an error but a useful message to print later
+            if (!this.isActive(featureType)) {
+                AppController.getInstance().getLogHistory().add(LocalDateTime.now() + ": Tried deactivating " + featureType + ". Not deactivated since it is already deactive.");
+                throw new FeatureActivationException(ErrorCodes.ALREADY_IN_REQUESTED_STATE, featureType + " is already deactivated.");
+            }
+            validateDeactivation(featureType);
+            deactivateWithChildren(featureType);
+        } finally {
+            featureModel.notifyChanged();
         }
-        validateDeactivation(featureType);
-        deactivateWithChildren(featureType);
     }
 
     private void validateMandatory(FeatureType featureType) {
@@ -84,22 +93,22 @@ public class FeatureController implements LoggableState {
             }
         }
         featureType.getHandler().deactivate();
-        activationsMap.put(featureType, false);
+        featureModel.setActive(featureType, false);
         AppController.getInstance().getLogHistory().add(LocalDateTime.now() + ": " + featureType + " feature deactivated.");
 
     }
 
     public boolean isActive(FeatureType featureType) {
-        return activationsMap.getOrDefault(featureType, false);
+        return featureModel.isActive(featureType);
     }
 
     @Override
     public List<String> getCurrentStateLog() {
         List<String> logs = new ArrayList<>();
         logs.add("featureActivations:");
-        for (FeatureType featureType : activationsMap.keySet()) {
+        for (FeatureType featureType : FeatureType.values()) {
             String dependencies = String.join(", ", featureType.getDependencies().stream().map(Enum::name).toList());
-            logs.add("  " + featureType.name() + " is " + (activationsMap.get(featureType) ? "activated" : "deactivated")
+            logs.add("  " + featureType.name() + " is " + (isActive(featureType) ? "activated" : "deactivated")
                     + ", canBeDeactivated: " + featureType.canBeDeactivated() + (dependencies.isBlank() ? " " : (", dependsOn: " + dependencies)));
         }
         return logs;
@@ -107,18 +116,18 @@ public class FeatureController implements LoggableState {
 
     // method used for tests, so that we have no problems because of the shared state caused by FeatureController being a singleton
     public void resetState() {
-        for (FeatureType featureType : activationsMap.keySet()) {
+        for (FeatureType featureType : FeatureType.values()) {
             activateRecursively(featureType);
         }
     }
 
     private void activateRecursively(FeatureType featureType) {
         for (FeatureType dependency : featureType.getDependencies()) {
-            if (!activationsMap.get(dependency)) {
+            if (!isActive(dependency)) {
                 activateRecursively(dependency);
             }
         }
-        if (!activationsMap.get(featureType)) {
+        if (!isActive(featureType)) {
             activate(featureType);
         }
     }
