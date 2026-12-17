@@ -1,6 +1,5 @@
 package model.feature;
 
-import model.LoggableState;
 
 import java.util.ArrayList;
 import java.util.List;

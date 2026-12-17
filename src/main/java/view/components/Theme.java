@@ -1,4 +1,4 @@
-package view.utils;
+package view.components;
 
 import java.awt.*;
 

@@ -3,8 +3,8 @@
 //import controller.AppController;
 //import controller.FeatureController;
 //import database.Database;
-//import utils.datatype.LearningMaterial;
-//import utils.datatype.Text;
+//import model.content.LearningMaterial;
+//import model.content.Text;
 //import model.course.*;
 //import model.exercise.Exercise;
 //import model.exercise.MultipleChoiceExercise;

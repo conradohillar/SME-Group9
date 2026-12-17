@@ -1,4 +1,4 @@
-package utils.datatype;
+package model.content;
 
 import java.util.Objects;
 

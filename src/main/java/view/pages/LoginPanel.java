@@ -1,6 +1,6 @@
 package view.pages;
 
-import view.utils.Theme;
+import view.components.Theme;
 
 import javax.swing.*;
 import java.awt.*;

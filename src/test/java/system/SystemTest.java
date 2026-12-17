@@ -5,7 +5,7 @@ import controller.ExerciseController;
 import controller.FeatureController;
 import database.Database;
 import model.feature.FeatureType;
-import model.subscription.SubscriptionTier;
+import model.user.SubscriptionTier;
 import model.user.Student;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

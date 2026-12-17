@@ -1,9 +1,10 @@
 
 package view.pages;
 
+import framework.ExerciseViewFactory;
 import controller.CourseController;
 import controller.ExamController;
-import utils.datatype.ContentType;
+import model.content.ContentType;
 import model.course.Exam;
 import model.course.ExamAttempt;
 import model.exercise.Exercise;
@@ -11,7 +12,7 @@ import view.components.PageHeading;
 import view.components.ScrollablePanel;
 import view.components.VerticalListPanel;
 import view.pages.exerciseTypes.ExerciseView;
-import view.utils.Theme;
+import view.components.Theme;
 
 import javax.swing.*;
 import java.awt.*;

@@ -1,4 +1,4 @@
-package utils;
+package model.feature;
 
 public class FeatureActivationException extends IllegalStateException {
     private final ErrorCodes errorCode;

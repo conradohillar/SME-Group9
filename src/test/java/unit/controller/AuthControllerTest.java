@@ -2,7 +2,7 @@ package unit.controller;
 
 import controller.AuthController;
 import database.Database;
-import model.subscription.SubscriptionTier;
+import model.user.SubscriptionTier;
 import model.user.Student;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

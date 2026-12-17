@@ -1,7 +1,6 @@
 package controller;
 
-import model.feature.FeatureType;
-import model.subscription.SubscriptionTier;
+import model.user.SubscriptionTier;
 import model.user.Student;
 import model.user.StudentPreferences;
 
@@ -38,10 +37,6 @@ public class UserController {
 
     public boolean isPremium() {
         return getSubscriptionTier() == SubscriptionTier.PREMIUM;
-    }
-
-    public boolean shouldShowSubscription() {
-        return FeatureController.getInstance().isActive(FeatureType.SUBSCRIPTION);
     }
 
     // subscription ------------------------------------------------

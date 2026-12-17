@@ -1,6 +1,5 @@
 package view.components;
 
-import view.utils.Theme;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;

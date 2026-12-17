@@ -3,7 +3,7 @@ package model.course;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import utils.datatype.ContentType;
+import model.content.ContentType;
 import model.exercise.Exercise;
 import model.feature.FeatureType;
 

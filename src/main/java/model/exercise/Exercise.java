@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import utils.datatype.ContentType;
+import model.content.ContentType;
 import model.feature.Feature;
 import model.feature.FeatureType;
 
@@ -53,8 +53,6 @@ public abstract class Exercise extends Feature {
     public String getExplanation() {
         return explanation;
     }
-
-    public abstract <R> R accept(ExerciseVisitor<R> visitor);
 
     @Override
     public String toString() {

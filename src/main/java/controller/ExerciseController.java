@@ -3,7 +3,7 @@ package controller;
 import model.exercise.Exercise;
 import model.feature.FeatureType;
 import model.user.Student;
-import utils.datatype.ContentType;
+import model.content.ContentType;
 
 public class ExerciseController {
     private static final ExerciseController instance = new ExerciseController();
@@ -15,15 +15,13 @@ public class ExerciseController {
         return instance;
     }
 
-    public boolean shouldShowHint() {
-        if (!FeatureController.getInstance().isActive(FeatureType.EXERCISE_HINTS)) {
-            return false;
-        }
-        Student currentStudent = getCurrentStudent();
-        boolean wantsHints = currentStudent.getStudentPreferences().wantsHints();
-        boolean canUseHints = currentStudent.hasHintsLeft();
+    public boolean isHintEnabled() {
+        return FeatureController.getInstance().isActive(FeatureType.EXERCISE_HINTS)
+                && getCurrentStudent().getStudentPreferences().wantsHints();
+    }
 
-        return wantsHints && canUseHints;
+    public boolean shouldShowHint() {
+        return isHintEnabled() && getCurrentStudent().hasHintsLeft();
     }
 
     public void useHint() {

@@ -2,7 +2,7 @@ package controller;
 
 import model.course.*;
 import utils.UnitContext;
-import utils.datatype.ContentType;
+import model.content.ContentType;
 import model.exercise.Exercise;
 import model.user.Student;
 

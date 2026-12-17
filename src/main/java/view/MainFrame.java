@@ -2,21 +2,14 @@ package view;
 
 import controller.*;
 import utils.UnitContext;
-import utils.datatype.LearningMaterial;
 import model.course.*;
 import model.course.ExamAttempt;
-import model.exercise.Exercise;
-import view.pages.ExercisePanel;
-import view.pages.exerciseTypes.ExerciseView;
-import view.pages.ExerciseViewFactory;
-import view.pages.PracticalSectionPanel;
-import view.pages.TheoreticalSectionPanel;
+import framework.ExerciseViewFactory;
+import framework.SectionViewFactory;
 import view.pages.*;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
-import java.util.List;
 
 public class MainFrame extends JFrame {
 
@@ -26,6 +19,7 @@ public class MainFrame extends JFrame {
     private final CardLayout cardLayout;
     private final JPanel contentPanel;
     private final ExerciseViewFactory exerciseViewFactory;
+    private final SectionViewFactory sectionViewFactory = new SectionViewFactory();
 
     private final AuthController authController = AuthController.getInstance();
     private final ExamController examController = ExamController.getInstance();
@@ -151,38 +145,9 @@ public class MainFrame extends JFrame {
         setUnitBreadcrumbs(unitContext);
         appPanel.addBreadcrumb(section.getTitle(), null);
 
-        if (section instanceof PracticalSection practicalSection && courseController.shouldShowPracticalSection()) {
-            showPracticalSection(practicalSection);
-        } else if (section instanceof TheoreticalSection theoreticalSection && courseController.shouldShowTheoreticalSection()) {
-            showTheoreticalSection(theoreticalSection);
+        if (courseController.isVisible(section)) {
+            showContent(sectionViewFactory.create(section));
         }
-    }
-
-    private void showPracticalSection(PracticalSection section) {
-        List<ExercisePanel> exercisePanels = new ArrayList<>();
-
-        for (Exercise exercise : courseController.getVisibleExercises(section)) {
-            ExerciseView exerciseView = exerciseViewFactory.create(exercise);
-            ExercisePanel exercisePanel = new ExercisePanel(exercise, exerciseView);
-            exercisePanels.add(exercisePanel);
-        }
-
-        PracticalSectionPanel sectionPanel =
-                new PracticalSectionPanel(exercisePanels);
-
-        showContent(sectionPanel);
-    }
-
-    private void showTheoreticalSection(TheoreticalSection section) {
-        List<LearningMaterial> materials = section.getLearningMaterials();
-
-        TheoreticalSectionPanel sectionPanel = new TheoreticalSectionPanel(
-                section.getTitle(),
-                section.getDescription(),
-                materials
-        );
-
-        showContent(sectionPanel);
     }
 
     private void showExam(UnitContext unitContext) {

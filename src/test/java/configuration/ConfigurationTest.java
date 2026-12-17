@@ -6,7 +6,7 @@ import controller.FeatureController;
 import database.Database;
 import model.exercise.MultipleChoiceExercise;
 import model.feature.FeatureType;
-import model.subscription.SubscriptionTier;
+import model.user.SubscriptionTier;
 import model.user.Student;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

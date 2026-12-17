@@ -2,8 +2,10 @@
 package view.pages;
 
 import controller.UserController;
+import framework.UISlot;
 import view.SubscriberPanel;
-import view.utils.Theme;
+import framework.ExtensionSlot;
+import view.components.Theme;
 
 import javax.swing.*;
 import java.awt.*;
@@ -12,16 +14,13 @@ public class UserPanel extends SubscriberPanel {
 
     private final UserController controller;
 
-    private final JLabel subscriptionLabel;
     private final JLabel streakLabel;
     private final JLabel hintsLabel;
     private final JLabel unitsLabel;
     private final JLabel coinsLabel;
 
-    private JLabel subscriptionDescriptionLabel;
     private JLabel coinsDescriptionLabel;
 
-    private final JButton subscriptionButton;
     private final JButton buyHintButton;
     private final JButton buyUnitButton;
 
@@ -30,13 +29,11 @@ public class UserPanel extends SubscriberPanel {
 
         setLayout(new GridBagLayout());
 
-        subscriptionLabel = new JLabel();
         streakLabel = new JLabel();
         hintsLabel = new JLabel();
         unitsLabel = new JLabel();
         coinsLabel = new JLabel();
 
-        subscriptionButton = new JButton();
         buyHintButton = new JButton();
         buyUnitButton = new JButton();
 
@@ -86,10 +83,9 @@ public class UserPanel extends SubscriberPanel {
 
         GridBagConstraints gbc = createAccountConstraints();
 
-        subscriptionDescriptionLabel = new JLabel("Subscription tier:");
         coinsDescriptionLabel = new JLabel("Coins:");
 
-        addAccountRow(accountPanel, gbc, 0, subscriptionDescriptionLabel, subscriptionLabel, subscriptionButton);
+        addSubscriptionSlot(accountPanel, gbc);
         addAccountRow(accountPanel, gbc, 1, new JLabel("Current streak:"), streakLabel, null);
         addAccountRow(accountPanel, gbc, 2, new JLabel("Remaining hints this week:"), hintsLabel, buyHintButton);
         addAccountRow(accountPanel, gbc, 3, new JLabel("Remaining units this week:"), unitsLabel, buyUnitButton);
@@ -148,6 +144,14 @@ public class UserPanel extends SubscriberPanel {
         return gbc;
     }
 
+    private void addSubscriptionSlot(JPanel panel, GridBagConstraints gbc) {
+        gbc.gridy = 0;
+        gbc.gridx = 0;
+        gbc.gridwidth = 3;
+        panel.add(new ExtensionSlot(UISlot.USER_ACCOUNT, new FlowLayout(FlowLayout.LEFT, 0, 0)), gbc);
+        gbc.gridwidth = 1;
+    }
+
     private void addAccountRow(JPanel panel, GridBagConstraints gbc, int row, JLabel description, JLabel value, JButton actionButton) {
         gbc.gridy = row;
         gbc.gridx = 0;
@@ -169,14 +173,6 @@ public class UserPanel extends SubscriberPanel {
     }
 
     private void configureActionListeners() {
-        subscriptionButton.addActionListener(e -> {
-            if (controller.isPremium()) {
-                controller.downgradeSubscription();
-            } else {
-                controller.upgradeSubscription();
-            }
-        });
-
         buyHintButton.addActionListener(e -> {
             try {
                 controller.buyHint();
@@ -198,7 +194,6 @@ public class UserPanel extends SubscriberPanel {
     protected void render() {
         boolean premium = controller.isPremium();
 
-        updateSubscriptionInformation(premium, controller.shouldShowSubscription());
         updateStreakInformation();
         updateHintsInformation(premium);
         updateUnitsInformation(premium);
@@ -206,23 +201,6 @@ public class UserPanel extends SubscriberPanel {
 
         revalidate();
         repaint();
-    }
-
-    private void updateSubscriptionInformation(boolean premium, boolean showSubscription) {
-        subscriptionDescriptionLabel.setVisible(showSubscription);
-        subscriptionLabel.setVisible(showSubscription);
-        subscriptionButton.setVisible(showSubscription);
-
-        if (!showSubscription) {
-            return;
-        }
-
-        subscriptionLabel.setText(controller.getSubscriptionTier().toString());
-        if (premium) {
-            subscriptionButton.setText("Downgrade subscription");
-        } else {
-            subscriptionButton.setText("Upgrade (€" + String.format("%.2f", controller.getPremiumMonthlyPrice()) + "/month)");
-        }
     }
 
     private void updateStreakInformation() {

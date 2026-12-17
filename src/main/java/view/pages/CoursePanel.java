@@ -8,7 +8,7 @@ import view.SubscriberPanel;
 import view.components.CenteredActionButton;
 import view.components.PageHeading;
 import view.components.VerticalListPanel;
-import view.utils.Theme;
+import view.components.Theme;
 
 import javax.swing.*;
 import java.awt.*;

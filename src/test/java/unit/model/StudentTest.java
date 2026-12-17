@@ -2,7 +2,7 @@ package unit.model;
 
 import model.course.Course;
 import model.course.Topic;
-import model.subscription.SubscriptionTier;
+import model.user.SubscriptionTier;
 import model.user.Student;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

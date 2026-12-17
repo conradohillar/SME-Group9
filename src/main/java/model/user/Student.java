@@ -4,8 +4,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import model.feature.Feature;
 import model.feature.FeatureType;
-import model.subscription.Subscription;
-import model.subscription.SubscriptionTier;
 import utils.Publisher;
 import utils.Subscriber;
 

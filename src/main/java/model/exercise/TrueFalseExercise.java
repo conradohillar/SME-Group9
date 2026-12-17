@@ -2,8 +2,8 @@ package model.exercise;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import utils.datatype.Boolean;
-import utils.datatype.ContentType;
+import model.content.Boolean;
+import model.content.ContentType;
 import model.feature.FeatureType;
 
 import static utils.Formatter.apostrophe;
@@ -25,10 +25,6 @@ public class TrueFalseExercise extends Exercise {
     @Override
     public boolean checkAnswer(ContentType userAnswer) {
         return correctAnswer.getContent().equals(userAnswer.getContent());
-    }
-
-    public <R> R accept(ExerciseVisitor<R> visitor) {
-        return visitor.visit(this);
     }
 
     @Override

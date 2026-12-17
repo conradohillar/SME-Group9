@@ -1,9 +1,9 @@
 package unit.model;
 import controller.FeatureController;
 import model.feature.FeatureType;
-import utils.datatype.ContentType;
-import utils.datatype.LearningMaterial;
-import utils.datatype.Text;
+import model.content.ContentType;
+import model.content.LearningMaterial;
+import model.content.Text;
 import model.course.*;
 import model.exercise.Exercise;
 import model.exercise.MultipleChoiceExercise;

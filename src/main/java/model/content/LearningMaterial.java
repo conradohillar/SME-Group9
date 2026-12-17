@@ -1,4 +1,4 @@
-package utils.datatype;
+package model.content;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;

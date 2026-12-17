@@ -1,6 +1,6 @@
 package view.pages.exerciseTypes;
 
-import utils.datatype.ContentType;
+import model.content.ContentType;
 
 import javax.swing.*;
 

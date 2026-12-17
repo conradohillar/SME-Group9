@@ -2,8 +2,8 @@ package model.exercise;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import utils.datatype.ContentType;
-import utils.datatype.Text;
+import model.content.ContentType;
+import model.content.Text;
 import model.feature.FeatureType;
 
 import java.util.ArrayList;
@@ -50,10 +50,6 @@ public class MultipleChoiceExercise extends Exercise {
     @Override
     public boolean checkAnswer(ContentType userAnswer) {
         return correctAnswer.getContent().equals(userAnswer.getContent());
-    }
-
-    public <R> R accept(ExerciseVisitor<R> visitor) {
-        return visitor.visit(this);
     }
 
     @Override

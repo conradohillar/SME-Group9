@@ -1,18 +1,28 @@
 
 package view.pages;
 
+import framework.ExerciseViewFactory;
+import controller.CourseController;
+import model.course.PracticalSection;
+import model.exercise.Exercise;
 import view.components.ScrollablePanel;
 import view.components.VerticalListPanel;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class PracticalSectionPanel extends JPanel {
     private final List<ExercisePanel> exercises;
     private final JButton submitButton;
 
-    public PracticalSectionPanel(List<ExercisePanel> exercises) {
+    public PracticalSectionPanel(PracticalSection section) {
+        ExerciseViewFactory exerciseViewFactory = new ExerciseViewFactory();
+        List<ExercisePanel> exercises = new ArrayList<>();
+        for (Exercise exercise : CourseController.getInstance().getVisibleExercises(section)) {
+            exercises.add(new ExercisePanel(exercise, exerciseViewFactory.create(exercise)));
+        }
         this.exercises = List.copyOf(exercises);
         submitButton = new JButton("Submit");
 

@@ -1,7 +1,8 @@
 package view.pages.exerciseTypes;
 
-import utils.datatype.ContentType;
-import utils.datatype.Text;
+import model.exercise.OpenEndedExercise;
+import model.content.ContentType;
+import model.content.Text;
 
 import javax.swing.*;
 import java.awt.*;
@@ -9,7 +10,7 @@ import java.awt.*;
 public class OpenEndedView extends ExerciseView {
     private final JTextField answerField;
 
-    public OpenEndedView() {
+    public OpenEndedView(OpenEndedExercise exercise) {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         answerField = new JTextField();
         answerField.setPreferredSize(new Dimension(300, 30));

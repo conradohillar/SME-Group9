@@ -1,8 +1,9 @@
 
 package view.pages;
 
-import utils.datatype.Image;
-import utils.datatype.LearningMaterial;
+import model.course.TheoreticalSection;
+import model.content.Image;
+import model.content.LearningMaterial;
 import view.components.ContentCard;
 import view.components.PageHeading;
 import view.components.ScrollablePanel;
@@ -11,14 +12,13 @@ import view.components.VerticalListPanel;
 import javax.swing.*;
 import java.awt.*;
 import java.net.URL;
-import java.util.List;
 
 public class TheoreticalSectionPanel extends JPanel {
 
-    public TheoreticalSectionPanel(String title, String description, List<LearningMaterial> materials) {
+    public TheoreticalSectionPanel(TheoreticalSection section) {
         setLayout(new BorderLayout(10, 10));
 
-        PageHeading heading = new PageHeading(title, description);
+        PageHeading heading = new PageHeading(section.getTitle(), section.getDescription());
         heading.setBorder(BorderFactory.createEmptyBorder(15, 15, 10, 15));
 
         add(heading, BorderLayout.NORTH);
@@ -26,7 +26,7 @@ public class TheoreticalSectionPanel extends JPanel {
         VerticalListPanel materialsPanel = new VerticalListPanel(8);
         materialsPanel.setBorder(BorderFactory.createEmptyBorder(10, 15, 15, 15));
 
-        for (LearningMaterial material : materials) {
+        for (LearningMaterial material : section.getLearningMaterials()) {
             JPanel materialPanel = createMaterialPanel(material);
             materialPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, materialPanel.getPreferredSize().height));
             materialsPanel.addItem(materialPanel);

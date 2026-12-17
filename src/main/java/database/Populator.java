@@ -1,9 +1,8 @@
-package utils;
+package database;
 
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import database.Database;
 import model.course.Course;
 import model.user.Student;
 

@@ -1,7 +1,8 @@
 package view.pages.exerciseTypes;
 
-import utils.datatype.Boolean;
-import utils.datatype.ContentType;
+import model.exercise.TrueFalseExercise;
+import model.content.Boolean;
+import model.content.ContentType;
 
 import javax.swing.*;
 
@@ -9,7 +10,7 @@ public class TrueFalseView extends ExerciseView {
     private final JRadioButton trueButton;
     private final JRadioButton falseButton;
 
-    public TrueFalseView() {
+    public TrueFalseView(TrueFalseExercise exercise) {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
         ButtonGroup group = new ButtonGroup();

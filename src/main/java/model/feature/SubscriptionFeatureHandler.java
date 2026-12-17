@@ -1,7 +1,7 @@
 package model.feature;
 
 import database.Database;
-import model.subscription.SubscriptionTier;
+import model.user.SubscriptionTier;
 import model.user.Student;
 
 public class SubscriptionFeatureHandler implements FeatureHandler {

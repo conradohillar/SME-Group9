@@ -1,7 +1,8 @@
 package view.pages.exerciseTypes;
 
-import utils.datatype.ContentType;
-import utils.datatype.Text;
+import model.exercise.CompletePhraseExercise;
+import model.content.ContentType;
+import model.content.Text;
 
 import javax.swing.*;
 import java.awt.FlowLayout;
@@ -10,7 +11,8 @@ import java.util.List;
 public class CompletePhraseView extends ExerciseView {
     private final JTextField answerField;
 
-    public CompletePhraseView(List<String> phrases) {
+    public CompletePhraseView(CompletePhraseExercise exercise) {
+        List<String> phrases = exercise.getPhrases();
         this.setLayout(new FlowLayout(FlowLayout.LEFT));
 
         this.add(new JLabel(phrases.getFirst()));

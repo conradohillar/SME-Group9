@@ -2,7 +2,7 @@
 package view.pages;
 
 import controller.CourseController;
-import controller.UserController;
+import framework.UISlot;
 import model.course.Course;
 import model.course.DifficultyLevel;
 import model.course.Unit;
@@ -10,12 +10,11 @@ import view.SubscriberPanel;
 import view.components.CenteredActionButton;
 import view.components.PageHeading;
 import view.components.VerticalListPanel;
-import view.utils.Theme;
+import framework.ExtensionSlot;
+import view.components.Theme;
 
 import javax.swing.*;
-import javax.swing.event.HyperlinkEvent;
 import java.awt.*;
-import java.net.URI;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
@@ -23,10 +22,13 @@ import java.util.function.Consumer;
 public class DifficultyLevelPanel extends SubscriberPanel {
 
     private final CourseController courseController;
-    private final UserController userController;
     private final Course course;
     private final DifficultyLevel difficultyLevel;
     private final Consumer<Unit> onUnitSelected;
+    private final ExtensionSlot difficultyActions = new ExtensionSlot(
+            UISlot.DIFFICULTY_ACTIONS,
+            new FlowLayout(FlowLayout.CENTER, 8, 0)
+    );
 
     public DifficultyLevelPanel(
             Course course,
@@ -34,7 +36,6 @@ public class DifficultyLevelPanel extends SubscriberPanel {
             Consumer<Unit> onUnitSelected
     ) {
         courseController = CourseController.getInstance();
-        userController = UserController.getInstance();
 
         this.course = Objects.requireNonNull(course, "course cannot be null");
         this.difficultyLevel = Objects.requireNonNull(difficultyLevel, "difficultyLevel cannot be null");
@@ -57,11 +58,7 @@ public class DifficultyLevelPanel extends SubscriberPanel {
         unitsPanel.addItem(heading);
 
         // Class requests
-        JPanel classRequestButtons = createClassRequestButtons();
-
-        if (classRequestButtons != null) {
-            unitsPanel.addItem(classRequestButtons);
-        }
+        unitsPanel.addItem(difficultyActions);
         // Units
         List<Unit> units = difficultyLevel.getUnits();
 
@@ -85,95 +82,6 @@ public class DifficultyLevelPanel extends SubscriberPanel {
 
         revalidate();
         repaint();
-    }
-
-    private JPanel createClassRequestButtons() {
-        JPanel buttonPanel = new JPanel(
-                new FlowLayout(FlowLayout.CENTER, 8, 0)
-        );
-
-        if (courseController.shouldShowGroupClass()) {
-            JButton groupClassButton = new CenteredActionButton(
-                    "Request group class",
-                    190,
-                    32,
-                    () -> showClassRequestPopup("group")
-            );
-
-            buttonPanel.add(groupClassButton);
-        }
-
-        if (courseController.shouldShowPrivateClass()) {
-            JButton privateClassButton = new CenteredActionButton(
-                    "Request private class",
-                    190,
-                    32,
-                    () -> {
-                        if (userController.isPremium()) {
-                            showClassRequestPopup("private");
-                        }
-                    }
-            );
-
-            if (!userController.isPremium()) {
-                // Keep enabled for tooltip detection.
-                privateClassButton.setEnabled(true);
-
-                privateClassButton.setForeground(
-                        UIManager.getColor("Button.disabledText")
-                );
-
-                privateClassButton.setToolTipText(
-                        "Only premium users can request private classes."
-                );
-            }
-
-            buttonPanel.add(privateClassButton);
-        }
-
-        return buttonPanel.getComponentCount() > 0
-                ? buttonPanel
-                : null;
-    }
-
-    private void showClassRequestPopup(String classType) {
-        String meetLink = "https://meet.google.com/abc-defg-hij";
-
-        JEditorPane message = new JEditorPane();
-        message.setContentType("text/html");
-        message.setEditable(false);
-        message.setOpaque(false);
-
-        message.setText(
-                "<html><body style='font-family: sans-serif; font-size: 12px;'>"
-                        + "Join the " + classType + " class using this link:<br><br>"
-                        + "<a href='" + meetLink + "'>" + meetLink + "</a>"
-                        + "</body></html>"
-        );
-
-        message.addHyperlinkListener(event -> {
-            if (event.getEventType() == HyperlinkEvent.EventType.ACTIVATED) {
-                try {
-                    Desktop.getDesktop().browse(
-                            URI.create(event.getURL().toString())
-                    );
-                } catch (Exception e) {
-                    JOptionPane.showMessageDialog(
-                            this,
-                            "Could not open the class link.",
-                            "Error",
-                            JOptionPane.ERROR_MESSAGE
-                    );
-                }
-            }
-        });
-
-        JOptionPane.showMessageDialog(
-                this,
-                message,
-                "Join the class",
-                JOptionPane.INFORMATION_MESSAGE
-        );
     }
 
     private JPanel createUnitButton(

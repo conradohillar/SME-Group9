@@ -2,7 +2,7 @@ package model.exercise;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import utils.datatype.ContentType;
+import model.content.ContentType;
 import model.feature.FeatureType;
 
 import static utils.Formatter.apostrophe;
@@ -17,10 +17,6 @@ public class UploadImageExercise extends Exercise {
     @Override
     public boolean checkAnswer(ContentType userAnswer) {
         return true; // hard coded, an AI would check it
-    }
-
-    public <R> R accept(ExerciseVisitor<R> visitor) {
-        return visitor.visit(this);
     }
 
     @Override

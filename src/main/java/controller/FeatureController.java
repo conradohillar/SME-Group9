@@ -1,10 +1,10 @@
 package controller;
 
-import model.LoggableState;
+import model.feature.LoggableState;
 import model.feature.FeatureModel;
 import model.feature.FeatureType;
-import utils.ErrorCodes;
-import utils.FeatureActivationException;
+import model.feature.ErrorCodes;
+import model.feature.FeatureActivationException;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

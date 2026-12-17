@@ -2,6 +2,7 @@
 package view.pages;
 
 import controller.CourseController;
+import framework.UISlot;
 import model.course.Course;
 import view.SubscriberPanel;
 import view.components.AIChatButton;
@@ -10,7 +11,8 @@ import view.components.CenteredActionButton;
 import view.components.PageHeading;
 import view.components.VerticalListPanel;
 import view.components.WrapLayout;
-import view.utils.Theme;
+import framework.ExtensionSlot;
+import view.components.Theme;
 
 import javax.swing.*;
 import java.awt.*;
@@ -114,9 +116,13 @@ public class AppPanel extends SubscriberPanel {
                 Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
         );
 
+        JPanel headerActions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        headerActions.add(new ExtensionSlot(UISlot.APP_HEADER, new FlowLayout(FlowLayout.RIGHT, 8, 0)));
+        headerActions.add(userProfileButton);
+
         JPanel topPanel = new JPanel(new BorderLayout());
         topPanel.add(appTitle, BorderLayout.WEST);
-        topPanel.add(userProfileButton, BorderLayout.EAST);
+        topPanel.add(headerActions, BorderLayout.EAST);
 
         breadcrumbPanel = new JPanel(new WrapLayout(FlowLayout.LEFT, 5, 5));
         breadcrumbPanel.setAlignmentX(Component.LEFT_ALIGNMENT);

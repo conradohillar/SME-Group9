@@ -1,4 +1,4 @@
-package model.subscription;
+package model.user;
 
 import model.feature.Feature;
 import model.feature.FeatureType;

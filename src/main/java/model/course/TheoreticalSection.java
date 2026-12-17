@@ -2,7 +2,7 @@ package model.course;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import utils.datatype.LearningMaterial;
+import model.content.LearningMaterial;
 import model.feature.FeatureType;
 
 import java.util.List;

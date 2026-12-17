@@ -213,24 +213,12 @@ public class CourseController {
 
     // active or inactive features ----------------------------
 
-    public boolean shouldShowTheoreticalSection() {
-        return featureController.isActive(FeatureType.THEORETICAL_SECTION);
-    }
-
-    public boolean shouldShowPracticalSection() {
-        return featureController.isActive(FeatureType.PRACTICAL_SECTION);
+    public boolean isVisible(Section section) {
+        return featureController.isActive(section.getFeatureType());
     }
 
     public boolean shouldShowExam() {
         return featureController.isActive(FeatureType.EXAM);
-    }
-
-    public boolean shouldShowGroupClass() {
-        return featureController.isActive(FeatureType.GROUP_CLASS);
-    }
-
-    public boolean shouldShowPrivateClass() {
-        return featureController.isActive(FeatureType.PRIVATE_CLASS);
     }
 
     // helpers ------------------------------------------------

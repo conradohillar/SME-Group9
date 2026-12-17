@@ -2,8 +2,8 @@ package model.exercise;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import utils.datatype.ContentType;
-import utils.datatype.Text;
+import model.content.ContentType;
+import model.content.Text;
 import model.feature.FeatureType;
 
 import java.util.List;
@@ -39,10 +39,6 @@ public class CompletePhraseExercise extends Exercise {
     public boolean checkAnswer(ContentType userAnswer) {
         // user answer will always be of type Text in this type of exercise, so it is safe to do the toString
         return correctAnswer.getContent().equalsIgnoreCase(userAnswer.getContent().toString());
-    }
-
-    public <R> R accept(ExerciseVisitor<R> visitor) {
-        return visitor.visit(this);
     }
 
     @Override

@@ -1,7 +1,6 @@
 
 package view.components;
 
-import view.utils.Theme;
 
 import javax.swing.*;
 import java.awt.*;

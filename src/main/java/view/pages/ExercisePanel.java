@@ -2,11 +2,11 @@
 package view.pages;
 
 import controller.ExerciseController;
-import utils.datatype.ContentType;
+import model.content.ContentType;
 import model.exercise.Exercise;
 import view.SubscriberPanel;
 import view.pages.exerciseTypes.ExerciseView;
-import view.utils.Theme;
+import view.components.Theme;
 
 import javax.swing.*;
 import java.awt.*;
@@ -21,6 +21,7 @@ public class ExercisePanel extends SubscriberPanel {
     private final JButton hintButton;
     private final JLabel hint;
     private boolean hintUsed = false;
+    private boolean submitted = false;
     private final JLabel explanation;
     private final JLabel feedback;
 
@@ -95,6 +96,10 @@ public class ExercisePanel extends SubscriberPanel {
     }
 
     private void updateHintButton() {
+        boolean hintEnabled = !submitted && exerciseController.isHintEnabled();
+        hintButton.setVisible(hintEnabled);
+        hint.setVisible(hintEnabled && hintUsed);
+
         boolean canShowHint = !hintUsed && exerciseController.shouldShowHint();
 
         hintButton.setEnabled(true); // we keep the button enabled because if not swing cannot show its tooltip
@@ -133,6 +138,7 @@ public class ExercisePanel extends SubscriberPanel {
     }
 
     private void disableAnswerComponents() {
+        submitted = true;
         exerciseView.setAnswerEnabled(false);
         hintButton.setVisible(false);
         hint.setVisible(false);

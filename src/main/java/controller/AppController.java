@@ -5,9 +5,9 @@ import model.course.Course;
 import model.feature.FeatureModel;
 import model.feature.FeatureType;
 import model.user.Student;
-import utils.ErrorCodes;
-import utils.FeatureActivationException;
-import utils.Populator;
+import model.feature.ErrorCodes;
+import model.feature.FeatureActivationException;
+import database.Populator;
 import utils.Subscriber;
 import view.MainFrame;
 

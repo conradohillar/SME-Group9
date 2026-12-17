@@ -1,7 +1,8 @@
 package view.pages.exerciseTypes;
 
-import utils.datatype.ContentType;
-import utils.datatype.Text;
+import model.exercise.MultipleChoiceExercise;
+import model.content.ContentType;
+import model.content.Text;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -10,12 +11,12 @@ import java.util.List;
 public class MultipleChoiceView extends ExerciseView {
     private final List<JRadioButton> options;
 
-    public MultipleChoiceView(List<String> options) {
+    public MultipleChoiceView(MultipleChoiceExercise exercise) {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         ButtonGroup group = new ButtonGroup();
         this.options = new ArrayList<>();
 
-        for (String option : options) {
+        for (String option : exercise.getOptions()) {
             JRadioButton optionButton = new JRadioButton(option);
             group.add(optionButton);
             this.options.add(optionButton);

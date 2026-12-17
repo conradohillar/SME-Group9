@@ -1,4 +1,4 @@
-package utils.datatype;
+package model.content;
 
 // java records automatically implement equals and hashcode methods
 public record Boolean(boolean value) implements ContentType {

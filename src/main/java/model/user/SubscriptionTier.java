@@ -1,4 +1,4 @@
-package model.subscription;
+package model.user;
 
 public enum SubscriptionTier {
     FREE(2, 3, 1, 3, 0),

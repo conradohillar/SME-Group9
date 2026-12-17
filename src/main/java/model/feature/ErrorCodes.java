@@ -1,4 +1,4 @@
-package utils;
+package model.feature;
 
 public enum ErrorCodes {
     SUCCESS(0),

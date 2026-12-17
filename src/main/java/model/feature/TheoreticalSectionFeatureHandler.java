@@ -1,7 +1,5 @@
 package model.feature;
 
-import utils.ErrorCodes;
-import utils.FeatureActivationException;
 
 import java.util.function.Predicate;
 

@@ -2,8 +2,8 @@ package model.exercise;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import utils.datatype.ContentType;
-import utils.datatype.Text;
+import model.content.ContentType;
+import model.content.Text;
 import model.feature.FeatureType;
 
 import java.util.Objects;
@@ -31,10 +31,6 @@ public class OpenEndedExercise extends Exercise {
                 .equalsIgnoreCase(((String) userAnswer.getContent()).trim()
                         .replaceAll("\\s+", " "));
 
-    }
-
-    public <R> R accept(ExerciseVisitor<R> visitor) {
-        return visitor.visit(this);
     }
 
     @Override

@@ -1,7 +1,8 @@
 package view.pages.exerciseTypes;
 
-import utils.datatype.ContentType;
-import utils.datatype.Image;
+import model.exercise.UploadImageExercise;
+import model.content.ContentType;
+import model.content.Image;
 
 import javax.swing.*;
 import java.io.File;
@@ -12,7 +13,7 @@ public class UploadImageView extends ExerciseView {
 
     private File selectedFile;
 
-    public UploadImageView() {
+    public UploadImageView(UploadImageExercise exercise) {
         uploadButton = new JButton("Upload image");
         fileLabel = new JLabel("No image selected");
 
