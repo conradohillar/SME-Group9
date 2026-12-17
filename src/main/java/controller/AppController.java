@@ -39,7 +39,7 @@ public class AppController implements ControllerInterface {
         Database database = Database.getInstance();
         for (Course course : database.getCourses()) {
             for (Student student : database.getStudents()) {
-                database.enrollStudent(student, course);
+                student.getProgress().enroll(course);
             }
         }
 

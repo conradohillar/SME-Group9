@@ -1,6 +1,5 @@
 package controller;
 
-import database.Database;
 import model.course.*;
 import utils.UnitContext;
 import utils.datatype.ContentType;
@@ -35,13 +34,13 @@ public class ExamController {
         if (passed) {
             CourseController.getInstance().passUnitForStudent(attempt.getStudent(), attempt.getCourse(), attempt.getDifficultyLevel(), attempt.getUnit());
         }
-        Database.getInstance().saveExamAttempt(attempt);
+        attempt.getStudent().getProgress().saveExamAttempt(attempt);
     }
 
     public ExamAttempt getLatestAttempt(Unit unit) {
         Student student = getCurrentStudent();
 
-        return Database.getInstance().getLatestExamAttempt(student, unit);
+        return student.getProgress().getLatestExamAttempt(unit);
     }
 
     private Student getCurrentStudent() {

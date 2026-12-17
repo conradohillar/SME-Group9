@@ -34,14 +34,11 @@ public class CourseController {
     public boolean canShowCourse(Course course) {
         Student currentStudent = getCurrentStudent();
 
-        return Database.getInstance().isStudentEnrolled(
-                currentStudent,
-                course
-        );
+        return currentStudent.getProgress().isEnrolledIn(course);
     }
 
     public boolean isCoursePassed(Course course) {
-        if (!Database.getInstance().isStudentEnrolled(getCurrentStudent(), course)) {
+        if (!getCurrentStudent().getProgress().isEnrolledIn(course)) {
             return false;
         }
 
@@ -61,8 +58,7 @@ public class CourseController {
             return true;
         }
         Student currentStudent = getCurrentStudent();
-        Database database = Database.getInstance();
-        Difficulty currentDifficulty = database.getEnrollment(currentStudent, course).getCurrentDifficulty();
+        Difficulty currentDifficulty = currentStudent.getProgress().getEnrollment(course).getCurrentDifficulty();
         Difficulty levelDifficulty = difficultyLevel.getDifficulty();
 
         return levelDifficulty.ordinal() <= currentDifficulty.ordinal();
@@ -112,8 +108,7 @@ public class CourseController {
 
     private UnitProgress getUnitProgress(Course course) {
         Student currentStudent = getCurrentStudent();
-        Database database = Database.getInstance();
-        Enrollment enrollment = database.getEnrollment(currentStudent, course);
+        Enrollment enrollment = currentStudent.getProgress().getEnrollment(course);
 
         return new UnitProgress(
                 enrollment.getCurrentDifficulty(),
@@ -188,20 +183,20 @@ public class CourseController {
             return false;
         }
 
-        ExamAttempt latestAttempt = Database.getInstance().getLatestExamAttempt(getCurrentStudent(), unit);
+        ExamAttempt latestAttempt = getCurrentStudent().getProgress().getLatestExamAttempt(unit);
 
         return latestAttempt != null && latestAttempt.isPassed();
     }
 
     public void passUnitForStudent(Student student, Course course, DifficultyLevel difficultyLevel, Unit unit) {
-        Enrollment enrollment = Database.getInstance().getEnrollment(student, course);
+        Enrollment enrollment = student.getProgress().getEnrollment(course);
         if (!enrollment.isAt(difficultyLevel.getDifficulty())) {
             throw new IllegalArgumentException("The student is not enrolled in this difficulty.");
         }
         if (!enrollment.isCurrentUnit(unit)) {
             throw new IllegalArgumentException("The previous unit must be passed before completing this one.");
         }
-        ExamAttempt latestAttempt = Database.getInstance().getLatestExamAttempt(student, unit);
+        ExamAttempt latestAttempt = student.getProgress().getLatestExamAttempt(unit);
         if (latestAttempt != null && latestAttempt.isPassed()) {
             throw new IllegalArgumentException("This unit has already been approved.");
         }

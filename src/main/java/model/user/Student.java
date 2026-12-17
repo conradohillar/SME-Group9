@@ -23,6 +23,8 @@ public class Student extends User {
     private final WeeklyQuota unitQuota;
     private final StudentPreferences studentPreferences;
 
+    private final StudentProgress progress = new StudentProgress();
+
     @JsonCreator
     public Student(@JsonProperty("firstName")String name, @JsonProperty("username")String username, @JsonProperty("password")String password, @JsonProperty("subscriptionTier")SubscriptionTier tier) {
         super(name, username, password);
@@ -169,6 +171,14 @@ public class Student extends User {
     public StudentPreferences getStudentPreferences() {
         return studentPreferences;
     }
+
+    /* --------- progress --------- */
+
+    public StudentProgress getProgress() {
+        return progress;
+    }
+
+
 
     @Override
     public String toString() {
