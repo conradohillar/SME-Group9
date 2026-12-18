@@ -45,7 +45,7 @@ public final class BugReportLog {
         return report;
     }
 
-    private record BugReport(String reporter, boolean premium, Location location, String description,
+    public record BugReport(String reporter, boolean premium, Location location, String description,
                             List<String> logs, LocalDateTime createdAt) {
         public BugReport {
             Objects.requireNonNull(reporter);
